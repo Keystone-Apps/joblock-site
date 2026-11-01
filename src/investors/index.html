@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JobLock for landlords and rehabbers</title>
+<meta name="description" content="Your contractor shows up. You approve the extra work. The invoice comes to you. Free for you.">
+<meta name="theme-color" content="#1D4ED8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://getjoblock.com/investors">
+<meta property="og:title" content="JobLock for landlords and rehabbers">
+<meta property="og:description" content="Your contractor shows up. You approve the extra work. The invoice comes to you.">
+<meta property="og:url" content="https://getjoblock.com/investors">
+<style>
+/*@@SITE_CSS@@*/
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/" aria-label="JobLock home"><span class="mark" aria-hidden="true">JL</span><span>JobLock</span></a>
+    <span class="top-tag">For landlords and rehabbers</span>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero hero-sm wrap">
+  <h1>Your contractor shows up. You approve the extra work. The invoice comes to you.</h1>
+  <p class="lead">JobLock is the app your contractors use to run their jobs. When they use it, you stop chasing them. It's free for you.</p>
+  <a class="btn" href="#invite">Invite your contractor</a>
+</section>
+
+<section class="wrap benefits" aria-label="What you get">
+  <article class="benefit">
+    <!--@@SHOT:inv-on-my-way|The On my way text as the person at the property sees it@@-->
+    <h2>They show up</h2>
+    <p>The person at the property gets a reminder the day before, and an "On my way" text when your contractor heads out.</p>
+  </article>
+  <article class="benefit">
+    <!--@@SHOT:inv-approve|The Approve screen for extra work in the free portal@@-->
+    <h2>No surprise extra work</h2>
+    <p>Found more to fix? Your contractor sends photos and a price. Nothing extra gets done until you tap Approve.</p>
+  </article>
+  <article class="benefit">
+    <!--@@SHOT:inv-portal|The Bill To portal job list@@-->
+    <h2>Invoices come straight to you</h2>
+    <p>Your contractor lists you as the "Bill To" contact. Every invoice comes to you. Your free portal shows each job's status, and you can approve and pay in one place.</p>
+  </article>
+  <p class="callout">Always free for you. Your contractor pays for JobLock.</p>
+</section>
+
+<section class="band" id="invite" aria-labelledby="invite-h">
+  <div class="wrap stack">
+    <h2 id="invite-h" class="h-section">Want this on your next job?</h2>
+    <p>Send your contractor a text from your own phone.</p>
+    <p class="bubble">Hi, it's [your name]. I'd like us to use JobLock on our jobs. It sends reminders, gets my OK on extra work, and sends me the invoice. They're letting contractors in early: getjoblock.com</p>
+    <a class="btn js-share" href="sms:?&amp;body=Hi%2C%20it%27s%20%5Byour%20name%5D.%20I%27d%20like%20us%20to%20use%20JobLock%20on%20our%20jobs.%20It%20sends%20reminders%2C%20gets%20my%20OK%20on%20extra%20work%2C%20and%20sends%20me%20the%20invoice.%20They%27re%20letting%20contractors%20in%20early%3A%20https%3A//getjoblock.com/%3Ffrom%3Dinvestor" data-text="Hi, it's [your name]. I'd like us to use JobLock on our jobs. It sends reminders, gets my OK on extra work, and sends me the invoice. They're letting contractors in early: https://getjoblock.com/?from=investor">Invite your contractor</a>
+    <p class="note">This opens a text from your phone. You can change the words before you send. JobLock never texts anyone you invite.</p>
+  </div>
+</section>
+
+<section class="wrap stack" aria-labelledby="notify-h">
+  <h2 id="notify-h" class="h-section">Get a heads-up on January 1</h2>
+  <p>JobLock opens to everyone on January 1. Leave your info and I'll let you know.</p>
+  <form class="form js-form" name="launch-notify" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company_website" data-done="Thanks, {name}. You'll hear from me on January 1. — Rohit">
+    <input type="hidden" name="form-name" value="launch-notify">
+    <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
+    <label class="field">Your name
+      <input name="name" type="text" autocomplete="name" required>
+    </label>
+    <label class="field">Phone or email
+      <input name="contact" type="text" autocomplete="email" required>
+    </label>
+    <fieldset>
+      <legend>I am a (optional)</legend>
+      <div class="choices">
+        <label class="choice"><input type="radio" name="role" value="Landlord">Landlord</label>
+        <label class="choice"><input type="radio" name="role" value="Rehabber">Rehabber</label>
+        <label class="choice"><input type="radio" name="role" value="Both">Both</label>
+        <label class="choice"><input type="radio" name="role" value="Contractor">Contractor</label>
+      </div>
+    </fieldset>
+    <p class="form-error" role="alert" hidden>Didn't send. Check your signal and tap Try again.</p>
+    <button class="btn" type="submit">Notify me at launch</button>
+  </form>
+  <p class="form-done" role="status" tabindex="-1" hidden></p>
+  <a class="more" href="/">Are you a contractor? See how JobLock works ›</a>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap stack">
+    <!--@@TEXT_LINE@@--><p class="foot-trust">Built by Rohit (Roy) in Ohio. Questions? Text me at <a href="sms:@@PHONE_E164@@">@@PHONE_DISPLAY@@</a>.</p><!--@@/TEXT_LINE@@-->
+    <!--@@NO_TEXT_LINE@@--><p class="foot-trust">Built by Rohit (Roy) in Ohio. Questions? <a href="/#early-access">Use the form</a> and I'll get back to you.</p><!--@@/NO_TEXT_LINE@@-->
+    <nav class="foot-links" aria-label="Footer">
+      <a href="@@TERMS_URL@@">Terms</a>
+      <a href="@@PRIVACY_URL@@">Privacy</a>
+    </nav>
+    <p class="foot-small">© 2026 Keystone Apps LLC. JobLock is a product of Keystone Apps.</p>
+  </div>
+</footer>
+<script>
+/*@@SITE_JS@@*/
+</script>
+</body>
+</html>

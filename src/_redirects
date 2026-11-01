@@ -1,0 +1,70 @@
+# getjoblock.com used to serve the JobLock app. Old links, saved bookmarks and
+# links inside texts and emails already sent must keep working, so every app
+# path goes to app.getjoblock.com with the rest of the path and the query kept.
+# Order matters: Netlify uses the first rule that matches.
+
+# App API: passed through (200), not redirected, so a POST still arrives as a
+# POST (for example a Stripe webhook that still points here). Twilio webhooks
+# must point at app.getjoblock.com before the switch (their signature includes
+# the URL).
+/api/*                 https://app.getjoblock.com/api/:splat          200
+
+# Sign-in and public links in texts and emails
+/login                 https://app.getjoblock.com/login               301
+/login/*               https://app.getjoblock.com/login/:splat        301
+/signup                https://app.getjoblock.com/signup              301
+/signup/*              https://app.getjoblock.com/signup/:splat       301
+/forgot-password       https://app.getjoblock.com/forgot-password     301
+/forgot-password/*     https://app.getjoblock.com/forgot-password/:splat 301
+/magic-link            https://app.getjoblock.com/magic-link          301
+/magic-link/*          https://app.getjoblock.com/magic-link/:splat   301
+/auth                  https://app.getjoblock.com/auth                301
+/auth/*                https://app.getjoblock.com/auth/:splat         301
+/pay                   https://app.getjoblock.com/pay                 301
+/pay/*                 https://app.getjoblock.com/pay/:splat          301
+/e                     https://app.getjoblock.com/e                   301
+/e/*                   https://app.getjoblock.com/e/:splat            301
+/past-due              https://app.getjoblock.com/past-due            301
+/past-due/*            https://app.getjoblock.com/past-due/:splat     301
+/portal                https://app.getjoblock.com/portal              301
+/portal/*              https://app.getjoblock.com/portal/:splat       301
+/gc                    https://app.getjoblock.com/gc                  301
+/gc/*                  https://app.getjoblock.com/gc/:splat           301
+
+# Contractor app screens (bookmarks, installed home-screen icons)
+/today                 https://app.getjoblock.com/today               301
+/today/*               https://app.getjoblock.com/today/:splat        301
+/jobs                  https://app.getjoblock.com/jobs                301
+/jobs/*                https://app.getjoblock.com/jobs/:splat         301
+/customers             https://app.getjoblock.com/customers           301
+/customers/*           https://app.getjoblock.com/customers/:splat    301
+/estimates             https://app.getjoblock.com/estimates           301
+/estimates/*           https://app.getjoblock.com/estimates/:splat    301
+/invoices              https://app.getjoblock.com/invoices            301
+/invoices/*            https://app.getjoblock.com/invoices/:splat     301
+/messages              https://app.getjoblock.com/messages            301
+/messages/*            https://app.getjoblock.com/messages/:splat     301
+/more                  https://app.getjoblock.com/more                301
+/more/*                https://app.getjoblock.com/more/:splat         301
+/settings              https://app.getjoblock.com/settings            301
+/settings/*            https://app.getjoblock.com/settings/:splat     301
+/onboarding            https://app.getjoblock.com/onboarding          301
+/onboarding/*          https://app.getjoblock.com/onboarding/:splat   301
+/books                 https://app.getjoblock.com/books               301
+/books/*               https://app.getjoblock.com/books/:splat        301
+/quick-setup           https://app.getjoblock.com/quick-setup         301
+/quick-setup/*         https://app.getjoblock.com/quick-setup/:splat  301
+/admin                 https://app.getjoblock.com/admin               301
+/admin/*               https://app.getjoblock.com/admin/:splat        301
+
+# Old app files (installed home-screen app)
+/offline/*             https://app.getjoblock.com/offline/:splat      301
+/icons/*               https://app.getjoblock.com/icons/:splat        301
+/manifest.webmanifest  https://app.getjoblock.com/manifest.webmanifest 301
+/customer-manifest.json https://app.getjoblock.com/customer-manifest.json 301
+
+# JobLock's own legal pages (filled in at build from settings, see README)
+#@@LEGAL_RULES@@
+
+# www goes to the main address
+https://www.getjoblock.com/*  https://getjoblock.com/:splat  301!

@@ -1,0 +1,44 @@
+# joblock-site
+
+The small public site at **getjoblock.com**: a home page for contractors, `/investors` for landlords and rehabbers, and a thank-you page. The JobLock app itself lives at **app.getjoblock.com** (separate repo, Vercel).
+
+- Plain HTML and CSS, no framework. `scripts/build.mjs` inlines the shared CSS and JS and fills in settings. No `npm install` needed.
+- Hosted on Netlify. Forms use Netlify Forms.
+- `src/_redirects` sends every old app path on getjoblock.com to app.getjoblock.com, keeping the rest of the address.
+- `src/sw.js` removes the old app's offline worker from browsers that used the app at getjoblock.com.
+
+## Build and look at it
+
+```sh
+node scripts/build.mjs         # writes dist/
+cd dist && python3 -m http.server 8765
+```
+
+## Settings (Netlify › Site configuration › Environment variables)
+
+| Setting | What it does |
+|---|---|
+| `TWILIO_PHONE_NUMBER` | The Keystone texting number, like `+15135550123`. Shown as (513) 555-0123 in the footer. |
+| `SHOW_TEXT_LINE` | Set to `true` to show "Text me at …". Leave unset until texts to that number reach Rohit (app spec 12, Part B). Until then the footer says "Use the form". |
+| `TERMS_URL`, `PRIVACY_URL` | Where the footer Terms and Privacy links go. |
+| `LEGAL_PROXY` | Pages that carriers or Google checked at an exact getjoblock.com address and must keep it, as `/terms=https://source/terms,/privacy=https://source/privacy`. Served in place, not redirected. |
+
+A setting change takes effect on the next deploy (Deploys › Trigger deploy).
+
+## Screenshots
+
+Put each screenshot in `src/shots/` and list it in `src/shots/shots.json`:
+
+```json
+{ "no-shows": { "file": "no-shows-v1.webp", "width": 780, "height": 1380 } }
+```
+
+Ids: `no-shows`, `missed-calls`, `extra-work`, `invoice-paid`, `messages`, `inv-on-my-way`, `inv-approve`, `inv-portal`. A missing one shows a gray box. Give a changed screenshot a new file name (`-v2`), since screenshots are cached for a year.
+
+## Form entries
+
+Netlify › Forms. Two forms: `early-access` (contractors) and `launch-notify` (investors). Email alerts: Forms › Form notifications › Add notification › Email.
+
+## Convention QR
+
+`python3 scripts/make-qr.py` makes `convention/joblock-investors-qr.png`, a phone-screen image pointing to `https://getjoblock.com/investors?src=phone`.
