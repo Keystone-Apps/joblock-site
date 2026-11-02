@@ -1,0 +1,42 @@
+{
+  "extra-work": {
+    "file": "extra-work-v1.webp",
+    "width": 780,
+    "height": 1992
+  },
+  "inv-approve": {
+    "file": "inv-approve-v1.webp",
+    "width": 780,
+    "height": 1992
+  },
+  "inv-on-my-way": {
+    "file": "inv-on-my-way-v1.webp",
+    "width": 780,
+    "height": 1688
+  },
+  "inv-portal": {
+    "file": "inv-portal-v1.webp",
+    "width": 780,
+    "height": 1688
+  },
+  "invoice-paid": {
+    "file": "invoice-paid-v1.webp",
+    "width": 780,
+    "height": 1688
+  },
+  "messages": {
+    "file": "messages-v1.webp",
+    "width": 780,
+    "height": 1688
+  },
+  "missed-calls": {
+    "file": "missed-calls-v1.webp",
+    "width": 780,
+    "height": 1882
+  },
+  "no-shows": {
+    "file": "no-shows-v1.webp",
+    "width": 780,
+    "height": 1688
+  }
+}

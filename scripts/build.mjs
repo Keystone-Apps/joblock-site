@@ -51,7 +51,7 @@ function shotHtml(id, alt, eager) {
       ? `<div class="shot shot-ph" role="img" aria-label="${alt}">Screenshot coming: ${alt}</div>`
       : '';
   }
-  return `<figure class="shot" style="margin:0"><img src="/shots/${s.file}" width="${s.width}" height="${s.height}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></figure>`;
+  return `<figure class="shot"><img src="/shots/${s.file}" width="${s.width}" height="${s.height}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></figure>`;
 }
 
 function render(html) {
@@ -80,7 +80,8 @@ function legalRules() {
   }).join('\n');
 }
 
-rmSync(out, { recursive: true, force: true });
+// Empty dist/ but keep the folder itself, so a local preview server keeps working.
+if (existsSync(out)) for (const n of readdirSync(out)) rmSync(join(out, n), { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
 function walk(dir) {
