@@ -37,15 +37,19 @@ const phone = env.TWILIO_PHONE_NUMBER || '';
 const phoneDisplay = formatPhone(phone);
 const showText = env.SHOW_TEXT_LINE === 'true' && Boolean(phoneDisplay);
 if (env.SHOW_TEXT_LINE === 'true' && !phoneDisplay) warnings.push('SHOW_TEXT_LINE is true but TWILIO_PHONE_NUMBER is missing or not a US number; showing "Use the form" instead.');
-const termsUrl = env.TERMS_URL || '/terms';
-const privacyUrl = env.PRIVACY_URL || '/privacy';
-if (!env.TERMS_URL || !env.PRIVACY_URL) warnings.push('TERMS_URL or PRIVACY_URL not set; footer links point to /terms and /privacy.');
+// JobLock's Terms and Privacy live on the Keystone Apps site.
+const termsUrl = env.TERMS_URL || 'https://keystoneapps.co/terms';
+const privacyUrl = env.PRIVACY_URL || 'https://keystoneapps.co/privacy-policy';
 
 function shotHtml(id, alt, eager) {
   const s = shots[id];
   if (!s) {
-    warnings.push(`Screenshot "${id}" missing; showing a gray box.`);
-    return `<div class="shot shot-ph" role="img" aria-label="${alt}">Screenshot coming: ${alt}</div>`;
+    // No screenshot yet: show the words alone rather than an empty box.
+    // PREVIEW_PLACEHOLDERS=true shows gray boxes, to see where shots go.
+    warnings.push(`Screenshot "${id}" missing; ${env.PREVIEW_PLACEHOLDERS === 'true' ? 'showing a gray box' : 'left out'}.`);
+    return env.PREVIEW_PLACEHOLDERS === 'true'
+      ? `<div class="shot shot-ph" role="img" aria-label="${alt}">Screenshot coming: ${alt}</div>`
+      : '';
   }
   return `<figure class="shot" style="margin:0"><img src="/shots/${s.file}" width="${s.width}" height="${s.height}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></figure>`;
 }

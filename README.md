@@ -20,7 +20,8 @@ cd dist && python3 -m http.server 8765
 |---|---|
 | `TWILIO_PHONE_NUMBER` | The Keystone texting number, like `+15135550123`. Shown as (513) 555-0123 in the footer. |
 | `SHOW_TEXT_LINE` | Set to `true` to show "Text me at …". Leave unset until texts to that number reach Rohit (app spec 12, Part B). Until then the footer says "Use the form". |
-| `TERMS_URL`, `PRIVACY_URL` | Where the footer Terms and Privacy links go. |
+| `TERMS_URL`, `PRIVACY_URL` | Footer Terms and Privacy links. Default to keystoneapps.co/terms and keystoneapps.co/privacy-policy. |
+| `PREVIEW_PLACEHOLDERS` | `true` shows gray boxes where screenshots are missing. Otherwise a benefit without a screenshot shows its words only. |
 | `LEGAL_PROXY` | Pages that carriers or Google checked at an exact getjoblock.com address and must keep it, as `/terms=https://source/terms,/privacy=https://source/privacy`. Served in place, not redirected. |
 
 A setting change takes effect on the next deploy (Deploys › Trigger deploy).
