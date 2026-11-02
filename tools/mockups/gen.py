@@ -29,16 +29,25 @@ GC_TABS = [('Dashboard', '📋'), ('Estimates', '📄'), ('Invoices', '🧾'), (
 def page(name, body, title):
     html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title>
-<link rel="stylesheet" href="app.css"></head><body class="antialiased">{body}</body></html>'''
+<link rel="stylesheet" href="app.css"></head><body class="antialiased"><script>document.documentElement.classList.remove("dark")</script>{body}</body></html>'''
     (OUT / f'{name}.html').write_text(html)
 
-def app_shell(content, active, unread=0):
+# FeedbackButton.tsx + FAB.tsx, styled by floating-action-hierarchy.css. The app
+# shows them everywhere except job screens, message threads, More/Settings and Books,
+# and pads <main> 48px on the right when the Feedback tab is there.
+FLOATING = ('<button data-testid="feedback-floating-button" class="fixed right-0 top-1/2 z-40 flex min-w-[48px] min-h-[48px] items-center justify-center rounded-l-md border border-gray-300 bg-white px-1 py-2 text-xs text-gray-700 shadow-sm [writing-mode:vertical-rl]" '
+            '>Feedback</button>'
+            '<button class="theme-floating-action fixed bottom-[calc(var(--joblock-nav-height,64px)+16px)] right-4 z-40 flex h-[56px] w-[56px] items-center justify-center rounded-[6px] text-2xl" '
+            'aria-label="Quick actions">+</button>')
+
+def app_shell(content, active, unread=0, floating=False):
     # src/app/(dashboard)/layout.tsx + AppNewsHeader (non-home) + TabBar
+    pad = ' style="padding-right:48px"' if floating else ''
     return ('<div class="theme-page min-h-screen flex flex-col">'
             '<header class="mx-auto flex w-full max-w-2xl items-center justify-between gap-3 px-4 py-2">'
             f'<div><span class="font-semibold">JobLock</span></div>{BELL}</header>'
-            f'<main class="flex-1 overflow-y-auto pb-24">{content}</main>'
-            f'{tabbar(OWNER_TABS, active, unread)}</div>')
+            f'<main class="flex-1 overflow-y-auto pb-24"{pad}>{content}</main>'
+            f'{FLOATING if floating else ""}{tabbar(OWNER_TABS, active, unread)}</div>')
 
 # 1. Job screen, scheduled — src/app/(dashboard)/jobs/[id]/page.tsx + JobStatusFlow + RunningLate
 job = '''<div class="mx-auto w-full min-w-0 max-w-3xl px-4 pb-8 pt-2">
@@ -141,7 +150,7 @@ def line(desc, qty, unit):
             f'<p class="theme-text-primary text-sm font-semibold shrink-0">${qty*unit:.2f}</p></div>')
 
 invoice = f'''<div class="px-4 pb-8">
-<div class="px-4 pt-4 pb-3 -mx-4"><div class="flex items-center justify-between gap-3"><div class="min-w-0"><h1 class="text-xl font-bold text-white">DHA-1042</h1></div></div></div>
+<div class="px-4 pt-4 pb-3"><div class="flex items-center justify-between gap-3"><div class="min-w-0"><h1 class="text-xl font-bold text-white">DHA-1042</h1></div></div></div>
 <div class="theme-card mb-4 p-4"><div class="flex items-start justify-between mb-1"><div>
 <p class="theme-text-primary font-bold text-lg">DHA-1042</p><p class="theme-text-helper text-sm mt-0.5">Linda Park</p>
 <p class="theme-text-helper-light text-xs mt-1">November 3, 2026</p></div>
@@ -158,7 +167,7 @@ invoice = f'''<div class="px-4 pb-8">
 <div class="flex items-center justify-between text-sm"><span class="theme-text-helper">Tax (7.00%)</span><span class="theme-text-primary">$21.98</span></div>
 <div class="theme-border flex items-center justify-between border-t pt-2"><span class="theme-text-primary font-bold">Total</span><span class="theme-text-primary text-xl font-bold">$335.98</span></div>
 </div></div></div>'''
-page('invoice-paid', app_shell(invoice, 'More'), 'Invoice')
+page('invoice-paid', app_shell(invoice, None, floating=True), 'Invoice')
 
 # 5. Messages list — src/app/(dashboard)/messages/page.tsx + ContactInbox
 def row(name, date, preview, unread=0, auto=None):
@@ -177,7 +186,7 @@ inbox = ('<div><div class="px-4 pt-4 pb-3"><div class="flex items-center justify
          + row('Daniel Brooks', 'Nov 1', '', auto='Sent automatically · appointment reminder')
          + row('Emily Carter', 'Oct 30', 'You: Thanks again. Invoice is in your texts.')
          + '</ul></div>')
-page('messages', app_shell(inbox, 'Messages', unread=3), 'Messages')
+page('messages', app_shell(inbox, 'Messages', unread=3, floating=True), 'Messages')
 
 # 6. What the person at the property sees — a plain phone texting screen.
 # Words from src/lib/sms/templates.ts (reminder24hrTemplate) and
