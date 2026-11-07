@@ -3,7 +3,10 @@
 import qrcode
 from PIL import Image, ImageDraw, ImageFont
 W, H = 1170, 2532  # iPhone screen, works on most phones
-URL = 'https://getjoblock.com/investors?src=phone'
+import sys
+URL = sys.argv[1] if len(sys.argv) > 1 else 'https://getjoblock.com/investors?src=phone'
+OUT = sys.argv[2] if len(sys.argv) > 2 else 'convention/joblock-investors-qr.png'
+TYPED = 'getjoblock.com' in URL
 F = '/usr/share/fonts/opentype/inter/Inter-'
 def font(w, s): return ImageFont.truetype(F + w + '.otf', s)
 BLUE, INK, GRAY = '#1D4ED8', '#111827', '#374151'
@@ -22,7 +25,11 @@ img.paste(q, ((W-size)//2, 620))
 y = 1620
 for line in ['Scan to see how your', 'contractors show up, get', 'your OK on extra work, and', 'send you the invoice.']:
     d.text((W//2, y), line, font=font('SemiBold', 62), fill=INK, anchor='mm'); y += 86
-d.text((W//2, 2140), "Can't scan? Go to", font=font('Regular', 52), fill=GRAY, anchor='mm')
-d.text((W//2, 2215), 'getjoblock.com/investors', font=font('Bold', 64), fill=BLUE, anchor='mm')
-img.save('convention/joblock-investors-qr.png', optimize=True)
+if TYPED:
+    d.text((W//2, 2140), "Can't scan? Go to", font=font('Regular', 52), fill=GRAY, anchor='mm')
+    d.text((W//2, 2215), 'getjoblock.com/investors', font=font('Bold', 64), fill=BLUE, anchor='mm')
+else:
+    d.text((W//2, 2140), "Can't scan? Ask me to", font=font('Regular', 52), fill=GRAY, anchor='mm')
+    d.text((W//2, 2215), 'text you the link.', font=font('Bold', 64), fill=BLUE, anchor='mm')
+img.save(OUT, optimize=True)
 print('saved', URL)
