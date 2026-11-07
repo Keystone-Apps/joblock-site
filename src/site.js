@@ -1,6 +1,16 @@
 (function () {
   // Forms: send to Netlify Forms without leaving the page. Without JS the form
   // still posts normally and lands on /thanks/.
+  // Record where the visitor came from (?from=investor, ?src=phone) in each
+  // form's hidden "source" field, so Rohit can see who was referred.
+  var params = new URLSearchParams(location.search);
+  var source = [params.get('from'), params.get('src')].filter(Boolean).join(', ') || 'direct';
+  try {
+    if (params.get('from') || params.get('src')) sessionStorage.setItem('jl_source', source);
+    else source = sessionStorage.getItem('jl_source') || source;
+  } catch (e) {}
+  document.querySelectorAll('input[name="source"]').forEach(function (i) { i.value = source; });
+
   document.querySelectorAll('.js-form').forEach(function (form) {
     var error = form.querySelector('.form-error');
     var done = form.parentNode.querySelector('.form-done');
