@@ -23,7 +23,8 @@ size = 900; q = q.resize((size, size), Image.NEAREST)
 img.paste(q, ((W-size)//2, 620))
 # Words
 y = 1620
-for line in ['Scan to see how your', 'contractors show up, get', 'your OK on extra work, and', 'send you the invoice.']:
+LINES = sys.argv[3].split('|') if len(sys.argv) > 3 else ['Scan to see how your', 'contractors show up, get', 'your OK on extra work, and', 'send you the invoice.']
+for line in LINES:
     d.text((W//2, y), line, font=font('SemiBold', 62), fill=INK, anchor='mm'); y += 86
 if TYPED:
     d.text((W//2, 2140), "Can't scan? Go to", font=font('Regular', 52), fill=GRAY, anchor='mm')
