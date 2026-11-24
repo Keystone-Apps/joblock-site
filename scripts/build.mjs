@@ -4,8 +4,8 @@
 //   TWILIO_PHONE_NUMBER  Keystone texting number, E.164 (+15135550123)
 //   SHOW_TEXT_LINE       "true" to show "Text me at …" in the footer. Leave
 //                        unset until texts to that number reach Rohit
-//                        (app spec 12, Part B). Until then the footer says
-//                        "Use the form".
+//                        (app spec 12, Part B). Until then the footer shows
+//                        the attribution without a contact link.
 //   TERMS_URL            Where the footer "Terms" link goes
 //   PRIVACY_URL          Where the footer "Privacy" link goes
 //   LEGAL_PROXY          Pages registered with carriers that must keep their
@@ -36,7 +36,7 @@ function formatPhone(e164) {
 const phone = env.TWILIO_PHONE_NUMBER || '';
 const phoneDisplay = formatPhone(phone);
 const showText = env.SHOW_TEXT_LINE === 'true' && Boolean(phoneDisplay);
-if (env.SHOW_TEXT_LINE === 'true' && !phoneDisplay) warnings.push('SHOW_TEXT_LINE is true but TWILIO_PHONE_NUMBER is missing or not a US number; showing "Use the form" instead.');
+if (env.SHOW_TEXT_LINE === 'true' && !phoneDisplay) warnings.push('SHOW_TEXT_LINE is true but TWILIO_PHONE_NUMBER is missing or not a US number; showing the footer attribution without a contact link.');
 // JobLock's Terms and Privacy live on the Keystone Apps site.
 const termsUrl = env.TERMS_URL || 'https://keystoneapps.co/terms';
 const privacyUrl = env.PRIVACY_URL || 'https://keystoneapps.co/privacy-policy';

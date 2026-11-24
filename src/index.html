@@ -28,8 +28,11 @@
 <section class="hero wrap">
   <h1>Stop driving to empty houses.</h1>
   <p class="lead">JobLock texts your customers before you come, answers the calls you miss, and gets your invoices paid. All from your phone.</p>
-  <a class="btn" href="#early-access">Request early access</a>
-  <p class="note center">Invite only until January 1. Then anyone can try it free for 14 days. No card needed.</p>
+  <div class="stack">
+    <h2 class="h-section">Try JobLock free for 14 days.</h2>
+    <p class="note">No card needed. Set up on your phone in minutes.</p>
+    <a class="btn" href="https://app.getjoblock.com/signup">Start free trial</a>
+  </div>
 </section>
 
 <section class="wrap benefits" aria-label="What JobLock does">
@@ -82,16 +85,17 @@
       <p class="yearly">Or $124/mo if you pay yearly ($1,490)</p>
       <p>Up to 10 people · 1,000 texts a month · Everything in Crew</p>
     </div>
-    <p class="strong">14-day free trial starts January 1. No card needed. Cancel anytime.</p>
+    <p class="strong">Every new business gets a 14-day free trial. No card needed. Cancel anytime.</p>
     <p class="note">When customers pay by card: 3.2% + 30¢ per payment.</p>
   </div>
 </section>
 
-<section class="wrap stack" id="early-access" aria-labelledby="ea-h">
-  <h2 id="ea-h" class="h-section">Want in before January?</h2>
-  <p>I'm letting a few contractors in early. Leave your number and I'll call or text you before I send your invite. — Rohit</p>
+<section class="wrap stack" id="free-trial" aria-labelledby="trial-h">
+  <h2 id="trial-h" class="h-section">Try JobLock free for 14 days.</h2>
+  <p>No card needed. Set up on your phone in minutes.</p>
+  <a class="btn" href="https://app.getjoblock.com/signup">Start free trial</a>
 
-  <form class="form js-form" name="early-access" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company_website" data-done="Got it, {name}. I'll call or text you within 2 business days. — Rohit">
+  <form class="form js-form" hidden name="early-access" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company_website" data-done="Got it, {name}. I'll call or text you within 2 business days. — Rohit">
     <input type="hidden" name="form-name" value="early-access">
     <input type="hidden" name="source" value="">
     <p class="hp" aria-hidden="true"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
@@ -120,7 +124,7 @@
       <input name="referred_by" type="text" autocomplete="off">
     </label>
     <p class="form-error" role="alert" hidden>Didn't send. Check your signal and tap Try again.</p>
-    <button class="btn" type="submit">Request early access</button>
+    <button class="btn" type="submit">Submit</button>
   </form>
   <p class="form-done" role="status" tabindex="-1" hidden></p>
 </section>
@@ -129,7 +133,7 @@
 <footer class="foot">
   <div class="wrap stack">
     <!--@@TEXT_LINE@@--><p class="foot-trust">Built by Rohit (Roy) in Ohio. Questions? Text me at <a href="sms:@@PHONE_E164@@">@@PHONE_DISPLAY@@</a>.</p><!--@@/TEXT_LINE@@-->
-    <!--@@NO_TEXT_LINE@@--><p class="foot-trust">Built by Rohit (Roy) in Ohio. Questions? <a href="#early-access">Use the form</a> and I'll get back to you.</p><!--@@/NO_TEXT_LINE@@-->
+    <!--@@NO_TEXT_LINE@@--><p class="foot-trust">Built by Rohit (Roy) in Ohio.</p><!--@@/NO_TEXT_LINE@@-->
     <nav class="foot-links" aria-label="Footer">
       <a href="https://app.getjoblock.com/login">Log in</a>
       <a href="@@TERMS_URL@@">Terms</a>
