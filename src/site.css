@@ -33,6 +33,7 @@ h1{font-size:2.375rem;line-height:1.12;font-weight:800;letter-spacing:-.02em;mar
 .shot{width:100%;max-width:16.5rem;margin:0 auto 4px;border-radius:22px;border:6px solid var(--ink);background:#fff;overflow:hidden;box-shadow:0 6px 20px rgba(17,24,39,.12)}
 .shot img{width:100%}
 .shot-ph{max-width:none;border-width:1px;min-height:300px;border:1px dashed #9CA3AF;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:.95rem;color:var(--ink-3)}
+.hook h2{font-size:1.25rem;line-height:1.35;margin:0 0 8px;color:var(--ink)}.hook p{margin:0;font-weight:400;color:var(--ink-2)}.lead-sm{margin:0;color:var(--ink-2);font-size:1.0625rem}
 .callout{padding:16px;border-radius:12px;background:var(--blue-soft);font-size:1.0625rem;font-weight:600;color:var(--blue-dark)}
 .band{background:var(--band);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:40px 0}
 .h-section{font-size:1.875rem;line-height:1.15;font-weight:800}
