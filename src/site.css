@@ -69,3 +69,4 @@ legend{font-weight:600;margin-bottom:8px;padding:0}
 .more{font-weight:600;padding:12px 0;display:inline-block}
 @media (min-width:48rem){h1{font-size:3rem}.hero-sm h1{font-size:2.5rem}.hero{padding-top:56px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.faq{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}.faq summary{font-weight:700;cursor:pointer;min-height:24px}.faq p{margin:8px 0 0;color:var(--ink-2)}
