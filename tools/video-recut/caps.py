@@ -19,13 +19,13 @@ END = '''<!doctype html><meta charset=utf-8><style>
 body{font-family:Inter,system-ui,sans-serif;background:linear-gradient(180deg,#EEF4FF 0%,#FFFFFF 46%);color:#0B1220;text-align:center}
 .r{position:absolute;left:60px;right:60px;opacity:0;animation:in .5s ease-out forwards}
 @keyframes in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.plan{top:470px;animation-delay:.5s}
+.plan{top:470px;animation-delay:.6s}
 .plan .card{display:inline-flex;align-items:baseline;gap:28px;padding:40px 64px;border-radius:36px;background:#fff;border:3px solid #1D4ED8;box-shadow:0 20px 60px rgba(29,78,216,.15)}
 .plan b{font-size:76px;font-weight:800}.plan span{font-size:76px;font-weight:800;color:#1D4ED8}.plan i{font-style:normal;font-size:44px;color:#4b5563;font-weight:600}
-.crew{top:760px;font-size:52px;font-weight:700;animation-delay:3.1s}
-.trial{top:960px;font-size:64px;font-weight:800;line-height:1.12;letter-spacing:-1px;animation-delay:4.9s}
+.crew{top:760px;font-size:52px;font-weight:700;animation-delay:2.95s}
+.trial{top:960px;font-size:64px;font-weight:800;line-height:1.12;letter-spacing:-1px;animation-delay:5.0s}
 .trial small{display:block;margin-top:18px;font-size:46px;font-weight:500;color:#374151;letter-spacing:0}
-.url{top:1290px;animation-delay:7.6s}
+.url{top:1290px;animation-delay:8.9s}
 .url a{display:inline-block;padding:34px 72px;border-radius:28px;background:#1D4ED8;color:#fff;font-size:68px;font-weight:800;text-decoration:none}
 .brand{position:absolute;left:0;right:0;bottom:70px;display:flex;justify-content:center;align-items:center;gap:16px;font-size:40px;font-weight:700}
 .mark{width:60px;height:60px;border-radius:14px;background:#1D4ED8;color:#fff;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center}

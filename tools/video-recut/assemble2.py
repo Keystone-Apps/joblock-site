@@ -1,8 +1,8 @@
 # Slower cut: each scene holds for its voice line plus a pause, with 0.8 s
-# crossfades. Voice lines come from voice/l1..l6.wav (see README).
+# crossfades. Voice lines come from ../../vo/l1..l6.wav (TTS).
 import subprocess, sys
 O = sys.argv[1] if len(sys.argv) > 1 else '../old.mp4'
-VO = 'voice'
+VO = sys.argv[2] if len(sys.argv) > 2 else 'voice'
 X, LEAD, HOLD = 0.8, 0.6, 1.8
 def dur(f): return float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',f],capture_output=True,text=True).stdout)
 voice = [dur(f'{VO}/l{i}.wav') for i in range(1,7)]
@@ -12,7 +12,7 @@ ENC = ['-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-
 D = []
 for i,(v) in enumerate(voice):
     want = LEAD + v + HOLD + (0 if i == 5 else X/2)
-    if i == 5: want = 12.1
+    if i == 5: want = 12.0
     D.append(want)
     if src[i] is None: 
         subprocess.run(['ffmpeg','-loglevel','error','-y','-framerate','30','-i','end/%04d.jpg',*ENC,f'w_{i}.mp4'],check=True); continue
