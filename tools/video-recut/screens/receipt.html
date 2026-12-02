@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1"><title>Receipt</title>
+<link rel="stylesheet" href="../app.css">
+<style>
+  html,body{margin:0;width:390px;height:780px;overflow:hidden;font-family:Inter,Arial,sans-serif}
+  .layer{position:absolute;inset:0;overflow:hidden}
+  .ring{position:absolute;width:56px;height:56px;border-radius:50%;background:rgba(37,99,235,.28);border:3px solid rgba(37,99,235,.85);pointer-events:none;opacity:0;z-index:99}
+  .pressed{filter:brightness(.92)}
+  .flash{background:#fff}
+  .hl{transition:none;border-radius:6px}
+</style>
+<script src="common.js"></script></head>
+<body class="antialiased">
+<!-- Job screen: src/app/(dashboard)/jobs/[id]/page.tsx header + JobMarginSummary + JobReceiptCapture -->
+<div class="layer theme-page" id="job">
+ <div class="theme-page min-h-screen flex flex-col">
+  <header class="mx-auto flex w-full max-w-2xl items-center justify-between gap-3 px-4 py-2"><div><span class="font-semibold">JobLock</span></div>
+   <button class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gray-300" aria-label="Notifications"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M10 21h4" /></svg></button></header>
+  <main class="flex-1 pb-24"><div class="mx-auto w-full min-w-0 max-w-3xl px-4 pb-8 pt-2">
+   <header class="mb-3 space-y-2">
+    <h1 class="theme-text-primary break-words text-2xl font-bold leading-snug">Tom Becker</h1>
+    <p class="theme-text-primary break-words text-base">Water heater swap</p>
+    <p class="theme-text-primary text-base capitalize">completed</p>
+    <p class="theme-text-helper text-sm">Job #057</p>
+   </header>
+   <section aria-labelledby="job-money-heading" class="theme-card my-3 min-w-0 space-y-3 p-4">
+    <h2 id="job-money-heading" class="theme-text-primary text-base font-semibold">What's left on this job</h2>
+    <dl class="space-y-3 text-base theme-text-primary">
+     <div class="flex flex-wrap justify-between gap-2"><dt>Invoiced</dt><dd class="font-semibold">$1,240.00</dd></div>
+     <div class="flex flex-wrap justify-between gap-2 hl" id="rcRow" style="display:none"><dt>Receipts</dt><dd class="font-semibold">$186.40</dd></div>
+     <div class="flex flex-wrap items-baseline justify-between gap-2 hl" id="leftRow"><dt class="font-semibold">Left after receipts</dt><dd class="theme-text-primary break-words text-lg font-bold" id="left">$1,240.00</dd></div>
+    </dl>
+    <p class="theme-text-helper text-sm">This still has to cover your pay, any help, and your overhead.</p>
+    <details><summary class="theme-link min-h-11 cursor-pointer py-3 text-base">How this is figured</summary></details>
+    <div class="space-y-2">
+     <button type="button" class="theme-link min-h-11 py-2 text-base" id="addReceipt">Add receipt</button>
+     <div class="flex flex-wrap gap-4"><button type="button" class="theme-link min-h-11 py-2">Choose from photos</button><a class="theme-link inline-flex min-h-11 items-center">Enter without a photo</a></div>
+    </div>
+   </section>
+  </div></main>
+ </div>
+</div>
+
+<!-- The phone's own camera, opened by the Add receipt button (capture="environment") -->
+<div class="layer" id="cam" style="background:#111;opacity:0">
+ <div style="position:absolute;left:0;right:0;top:56px;bottom:150px;background:radial-gradient(circle at 50% 40%,#6b6257,#3b352f);overflow:hidden">
+  <div id="paper" style="position:absolute;left:78px;top:40px;width:234px;background:#fbfaf6;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:rotate(-3deg);padding:16px 16px 22px;font-family:'DejaVu Sans Mono',monospace;font-size:10.5px;line-height:1.5;color:#222">
+   <div style="text-align:center;font-weight:700;font-size:13px">TRI-COUNTY SUPPLY</div>
+   <div style="text-align:center">Plumbing · Heating · Electric</div>
+   <div style="text-align:center;margin-bottom:8px">Dec 7, 2026 · 7:42 AM</div>
+   <div style="display:flex;justify-content:space-between"><span>GAS FLEX CONN x2</span><span>36.98</span></div>
+   <div style="display:flex;justify-content:space-between"><span>1/2 BALL VALVE</span><span>24.97</span></div>
+   <div style="display:flex;justify-content:space-between"><span>3IN VENT KIT</span><span>62.29</span></div>
+   <div style="display:flex;justify-content:space-between"><span>DRAIN PAN</span><span>41.98</span></div>
+   <div style="display:flex;justify-content:space-between"><span>THREAD SEALANT</span><span>7.99</span></div>
+   <div style="border-top:1px dashed #999;margin-top:6px;padding-top:6px;display:flex;justify-content:space-between"><span>SUBTOTAL</span><span>174.21</span></div>
+   <div style="display:flex;justify-content:space-between"><span>TAX 7%</span><span>12.19</span></div>
+   <div style="display:flex;justify-content:space-between;font-weight:700;font-size:12px"><span>TOTAL</span><span>186.40</span></div>
+  </div>
+  <div style="position:absolute;inset:24px;border:2px solid rgba(255,255,255,.35);border-radius:10px"></div>
+ </div>
+ <div style="position:absolute;left:0;right:0;bottom:40px;display:flex;justify-content:center"><div id="shutter" style="width:72px;height:72px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #111,0 0 0 9px #fff"></div></div>
+ <div id="flash" class="flash" style="position:absolute;inset:0;opacity:0"></div>
+</div>
+
+<!-- Bottom sheet after the photo saves: JobReceiptCapture dialog -->
+<div class="layer" id="sheetWrap" style="opacity:0">
+ <div style="position:absolute;inset:0;background:rgba(0,0,0,.4)"></div>
+ <div id="sheet" class="theme-card" style="position:absolute;left:0;right:0;bottom:0;border-radius:16px 16px 0 0;padding:20px">
+  <h2 class="text-xl font-semibold theme-text-primary">Receipt added to this job.</h2><p class="my-2 theme-text-primary">Needs a quick look</p>
+  <label class="block theme-text-primary">Amount (optional)<input type="text" inputmode="decimal" class="theme-input my-2 block w-full p-3" id="amt" value=""></label>
+  <button class="theme-primary-button min-h-11 px-5 py-3" id="done">Done</button><button class="theme-link ml-4 min-h-11">Add details later</button>
+ </div>
+</div>
+<div class="ring" id="ring"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+window.setT = (t) => {
+  // 0-1.6 job screen; 1.4 tap Add receipt; 1.7 camera; 2.7 shutter; 3.1 sheet; 3.5-4.3 type; 4.8 Done; 5.2 card updates
+  const camO = vis(t, 1.6, 3.2, 0.2);
+  $('cam').style.opacity = camO;
+  $('flash').style.opacity = t > 2.7 && t < 3.0 ? 1 - (t - 2.7) / 0.3 : 0;
+  const sh = vis(t, 3.1, 5.15, 0.2);
+  $('sheetWrap').style.opacity = sh;
+  $('sheet').style.transform = `translateY(${(1 - ease((t - 3.1) / 0.35)) * 100}%)`;
+  $('amt').value = typed('186.40', t, 3.5, 4.3);
+  const after = t >= 5.15;
+  $('rcRow').style.display = after ? 'flex' : 'none';
+  $('left').textContent = after ? '$1,053.60' : '$1,240.00';
+  const glow = after ? clamp(1 - (t - 5.4) / 1.6) : 0;
+  for (const id of ['rcRow', 'leftRow']) $(id).style.background = `rgba(250,204,21,${0.35 * glow})`;
+  const ring = $('ring');
+  if (t < 2.0) tap(ring, $('addReceipt'), t, 1.4);
+  else if (t < 3.0) tap(ring, $('shutter'), t, 2.7);
+  else tap(ring, $('done'), t, 4.8);
+};
+setT(0);
+</script></body></html>
