@@ -1,15 +1,15 @@
-# Builds the six voice lines with Supertonic 3 voice M5 (sid 9). Questions get
+# Builds the six voice lines with Supertonic 3 voice M2 (sid 6). Questions get
 # several takes and keep the one whose last word rises most.
 import sys, numpy as np, soundfile as sf, librosa
 sys.path.insert(0, __import__('os').path.dirname(__file__)); from st import say
-SID, SPEED, STEPS, GAP = 9, 0.95, 16, 0.28
+SID, SPEED, STEPS, GAP = 6, 0.95, 16, 0.28
 LINES = [
  ["Stop driving to empty houses.", "No-shows, missed calls and slow pay cost you every week.", "JobLock fixes all three, right from your phone."],
- ["A reminder goes out the day before.", "They reply C to confirm, or R to reschedule, so you can fill the slot."],
+ ["A reminder goes out the day before.", "They just reply C to confirm, or R to reschedule, so you can fill the slot."],
  ["Send the invoice before you leave the driveway.", "Card, Venn-moe, Zell, or check."],
  ["Can't pick up?", "JobLock texts them back, even when you're in the attic."],
  ["Set it up on your phone in about ten minutes.", "No computer, no training."],
- ["Solo is thirty-nine dollars a month.", "Have a crew?", "Text Rohit.", "Try JobLock free for fourteen days. No card needed.", "getjoblock dot com."],
+ ["Solo is thirty-nine dollars a month.", "Have a crew?", "Text Rohit.", "Try JobLock free for fourteen days. No card needed.", "get job lock dot com."],
 ]
 def trim(y, sr):
     yt, _ = librosa.effects.trim(y, top_db=40); return yt
@@ -26,7 +26,14 @@ def piece(text):
         sr = say(text, SID, '_piece.wav', speed=SPEED, steps=STEPS); y, sr = sf.read('_piece.wav')
         y = trim(y, sr); score = rise(y, sr) if takes > 1 else 0
         if best is None or score > best[0]: best = (score, y, sr)
-    if takes > 1: print(f'  "{text}" best rise x{best[0]:.2f}')
+    if takes > 1:
+        print(f'  "{text}" best rise x{best[0]:.2f}')
+        if best[0] < 1.15:  # no take rose enough: add the rise by hand
+            sys.path.insert(0, __import__('os').path.dirname(__file__) or '.')
+            try: from qrise import rise as addrise
+            except ImportError: raise
+            sf.write('_q.wav', best[1], best[2]); addrise('_q.wav', '_q.wav', 4.0); y, sr = sf.read('_q.wav')
+            best = (best[0], y, sr); print('    added a rise by hand')
     return best[1], best[2]
 ONLY = [int(a) for a in sys.argv[1:]]
 for i, parts in enumerate(LINES, 1):

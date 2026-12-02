@@ -12,7 +12,7 @@ ENC = ['-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-
 D = []
 for i,(v) in enumerate(voice):
     want = LEAD + v + HOLD + (0 if i == 5 else X/2)
-    if i == 5: want = 12.0
+    if i == 5: want = 11.2
     D.append(want)
     if src[i] is None: 
         subprocess.run(['ffmpeg','-loglevel','error','-y','-framerate','30','-i','end/%04d.jpg',*ENC,f'w_{i}.mp4'],check=True); continue
