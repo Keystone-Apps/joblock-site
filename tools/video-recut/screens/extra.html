@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1"><title>Extra work</title>
+<link rel="stylesheet" href="../app.css">
+<style>
+  html,body{margin:0;width:390px;height:780px;overflow:hidden;font-family:Inter,Arial,sans-serif}
+  .layer{position:absolute;inset:0;overflow:hidden}
+  .scroll{will-change:transform}
+  .ring{position:absolute;width:56px;height:56px;border-radius:50%;background:rgba(37,99,235,.28);border:3px solid rgba(37,99,235,.85);pointer-events:none;opacity:0;z-index:99}
+  .pressed{filter:brightness(.92)}
+</style>
+<script src="common.js"></script></head>
+<body class="antialiased">
+<!-- 1. Contractor: job screen with the extra work editor open. src/components/jobs/JobChangeOrders.tsx (editor) -->
+<div class="layer theme-page" id="edit">
+ <header class="mx-auto flex w-full max-w-2xl items-center justify-between gap-3 px-4 py-2 theme-page" style="position:relative;z-index:2"><div><span class="font-semibold">JobLock</span></div>
+  <button class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gray-300" aria-label="Notifications"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M10 21h4" /></svg></button></header>
+ <div class="scroll" id="editScroll"><div class="mx-auto w-full min-w-0 max-w-3xl px-4 pb-8 pt-2">
+  <header class="mb-3 space-y-2">
+   <h1 class="theme-text-primary break-words text-2xl font-bold leading-snug">Linda Park</h1>
+   <p class="theme-text-primary break-words text-base">AC tune-up</p>
+   <p class="theme-text-primary text-base capitalize">in progress</p>
+  </header>
+  <section aria-label="Extra work" class="theme-card mt-3 min-w-0 p-3"><h2 class="theme-text-primary font-semibold">Extra work</h2>
+   <form class="mt-3 space-y-4">
+    <label class="theme-text-label block">What's the extra work?<textarea class="theme-input mt-1 min-h-24 w-full" id="scope"></textarea></label><p class="theme-text-helper text-sm">Write it how you'd explain it to the customer.</p>
+    <label class="theme-text-label block">Price (before tax)<input class="theme-input mt-1 min-h-11 w-full" inputmode="decimal" id="price" placeholder="0.00"></label>
+    <div class="theme-text-label space-y-1"><p>Original job: $149.00</p><p>This extra work: <span id="this">$0.00</span></p><p class="font-bold">New job total: <span id="newTotal">$149.00</span> plus tax</p></div>
+    <div><p class="theme-text-label">Photos (optional, up to 3)</p>
+     <button type="button" class="theme-secondary-button min-h-11 p-3">Add photo</button><button type="button" class="theme-link min-h-11 p-3">Choose from photos</button></div>
+    <button type="button" class="theme-primary-button min-h-11 w-full p-3">Customer is here, approve now</button><button type="button" class="theme-secondary-button min-h-11 w-full p-3" id="send">Send for approval</button>
+   </form>
+  </section>
+ </div></div>
+</div>
+
+<!-- 2. Contractor: Send for approval preview (same component) -->
+<div class="layer" id="prev" style="opacity:0;background:var(--bg-page)"><div class="mx-auto max-w-lg space-y-4 p-4">
+ <h2 class="theme-text-primary text-xl font-bold">Send for approval</h2>
+ <p class="theme-card whitespace-pre-wrap break-words p-4 theme-text-primary">Davis Heating &amp; Air: Hi Linda, here's the extra work we talked about: Replace the bulging run capacitor., $165.00 plus tax. Review and approve: https://app.getjoblock.com/e/change/k7Qm2xPw</p>
+ <button class="theme-primary-button min-h-11 w-full p-3">Send</button>
+ <button class="theme-secondary-button min-h-11 w-full p-3" id="share">Share link</button><button class="theme-link min-h-11 p-3">Copy link</button><button class="theme-link min-h-11 p-3">Done</button>
+</div></div>
+
+<!-- 3. Customer's phone: src/components/estimates/PublicChangeOrder.tsx (shared link, awaiting decision) -->
+<div class="layer theme-page" id="cust" style="opacity:0"><div class="scroll" id="custScroll">
+ <main class="mx-auto min-h-screen w-full max-w-lg break-words px-4 py-6">
+  <h1 class="theme-text-primary clear-both text-2xl font-bold">Davis Heating &amp; Air needs your OK for extra work</h1>
+  <section class="theme-card mt-4 space-y-4 p-4" aria-label="Additional work">
+   <div class="flex flex-wrap gap-2"><svg viewBox="0 0 96 96" class="h-24 w-24 rounded" role="img" aria-label="Photo of extra work 1"><rect width="96" height="96" fill="#5b6470"/><rect x="0" y="62" width="96" height="34" fill="#4a525c"/><rect x="30" y="18" width="36" height="52" rx="6" fill="#c9ccd1"/><path d="M30 30 Q48 18 66 30" fill="#d9dce0"/><rect x="30" y="58" width="36" height="12" rx="3" fill="#a9adb3"/><circle cx="40" cy="22" r="3" fill="#b8860b"/><circle cx="56" cy="22" r="3" fill="#b8860b"/><path d="M34 44 h28" stroke="#9aa0a6" stroke-width="2"/></svg></div>
+   <h2 class="theme-text-primary font-semibold">What</h2><p class="theme-text-label whitespace-pre-wrap">Replace the bulging run capacitor.</p>
+   <p class="theme-text-primary">Price: $165.00 + $11.55 tax = <strong>$176.55</strong></p>
+   <p class="theme-text-primary">New job total: $149.00 → <strong>$325.55</strong></p>
+   <p class="theme-text-helper text-sm">Includes tax. Payments and deposits are not subtracted.</p>
+   <details class="theme-text-helper text-sm"><summary class="min-h-11 cursor-pointer py-2">See original estimate</summary></details>
+  </section>
+  <form class="theme-card mt-4 space-y-4 p-4">
+   <label class="theme-text-label block">Your name<input class="theme-input mt-1 min-h-11 w-full" autocomplete="name" id="name"></label>
+   <label class="theme-text-label flex min-h-11 items-start gap-3"><input type="checkbox" class="mt-1 h-5 w-5 shrink-0" id="ok">I have reviewed the added scope and price.</label><p class="theme-text-helper text-sm">By choosing Approve: “I approve this additional scope and price and authorize it to be invoiced.”</p>
+   <button type="button" class="theme-primary-button min-h-11 w-full p-3" id="approve">Approve</button><button type="button" class="theme-secondary-button min-h-11 w-full p-3">Decline</button>
+  </form>
+ </main>
+</div></div>
+
+<!-- 4. Contractor: the approved extra work on the job (JobChangeOrders.tsx article, approved) -->
+<div class="layer theme-page" id="done" style="opacity:0">
+ <header class="mx-auto flex w-full max-w-2xl items-center justify-between gap-3 px-4 py-2"><div><span class="font-semibold">JobLock</span></div>
+  <button class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gray-300" aria-label="Notifications"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M10 21h4" /></svg></button></header>
+ <div class="mx-auto w-full min-w-0 max-w-3xl px-4 pb-8 pt-2">
+  <header class="mb-3 space-y-2">
+   <h1 class="theme-text-primary break-words text-2xl font-bold leading-snug">Linda Park</h1>
+   <p class="theme-text-primary break-words text-base">AC tune-up</p>
+   <p class="theme-text-primary text-base capitalize">in progress</p>
+  </header>
+  <section class="theme-card mt-3 min-w-0 p-3"><div class="mt-1 space-y-3">
+   <article class="rounded-lg border border-[var(--border-default)] p-3" id="art"><details open><summary class="theme-link min-h-11 cursor-pointer break-words py-3">Replace the bulging run capacitor. · $176.55 · Approved</summary>
+    <p class="theme-text-label whitespace-pre-wrap break-words">Replace the bulging run capacitor.</p><p class="theme-text-helper">$165.00 + $11.55 tax</p>
+    <p class="theme-text-label mt-2">Added $176.55 to Linda's invoice.</p><a class="theme-link inline-flex min-h-11 items-center py-2">View invoice</a>
+   </details></article>
+  </div></section>
+ </div>
+</div>
+<div class="ring" id="ring"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const SCOPE = 'Replace the bulging run capacitor.';
+const money = (n) => '$' + n.toFixed(2);
+window.setT = (t) => {
+  // editor: type 0.7-2.2, price 2.4-2.9, scroll 3.1-3.7, tap Send 4.0
+  $('scope').value = typed(SCOPE, t, 0.7, 2.2);
+  const p = typed('165.00', t, 2.4, 2.9); $('price').value = p;
+  const v = Number(p) || 0; $('this').textContent = money(v); $('newTotal').textContent = money(149 + v);
+  $('editScroll').style.transform = `translateY(${-190 * ease((t - 3.1) / 0.6)}px)`;
+  $('edit').style.opacity = t < 5.4 ? 1 : 0;
+  // preview 4.25-5.5, tap Share link 5.0
+  $('prev').style.opacity = vis(t, 4.25, 5.45, 0.2);
+  // customer 5.45-7.7: scroll to form 5.6-6.0, name 6.1-6.9, check 7.05, Approve 7.55
+  $('cust').style.opacity = vis(t, 5.45, 7.85, 0.25);
+  $('custScroll').style.transform = `translateY(${-265 * ease((t - 5.6) / 0.45)}px)`;
+  $('name').value = typed('Linda Park', t, 6.1, 6.9);
+  $('ok').checked = t >= 7.05;
+  // approved result from 7.85
+  $('done').style.opacity = vis(t, 7.85, null, 0.3);
+  const g = clamp(1 - (t - 8.3) / 1.8) * (t >= 8.1 ? 1 : 0);
+  $('art').style.background = `rgba(34,197,94,${0.18 * g})`;
+  const ring = $('ring');
+  if (t < 4.6) tap(ring, $('send'), t, 4.0);
+  else if (t < 5.4) tap(ring, $('share'), t, 5.0);
+  else if (t < 7.3) tap(ring, $('ok'), t, 7.05);
+  else tap(ring, $('approve'), t, 7.55);
+};
+setT(0);
+</script></body></html>
