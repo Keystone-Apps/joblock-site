@@ -43,3 +43,7 @@ Netlify › Forms. Two forms: `early-access` (contractors) and `launch-notify` (
 ## Convention QR
 
 `python3 scripts/make-qr.py` makes `convention/joblock-investors-qr.png`, a phone-screen image pointing to `https://getjoblock.com/investors?src=phone`.
+
+## Hidden for now
+
+- **Business plan** (hidden Dec 2, 2026): its pricing card is saved in `hidden/business-plan.html`, with how to bring it back. `hidden/` isn't published.
