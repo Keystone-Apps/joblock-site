@@ -46,6 +46,9 @@ section.stack{padding-top:40px;padding-bottom:40px}
 .plan .price{font-size:2.25rem;font-weight:800;line-height:1.1;color:var(--ink)}
 .price span{font-size:1.125rem;font-weight:600;color:var(--ink-3)}
 .plan .yearly{font-size:1rem;color:var(--ink-3)}
+.plans{display:grid;grid-template-columns:1fr;gap:16px}
+.plans .btn{margin-top:auto}
+@media (min-width:48rem){.plans{grid-template-columns:1fr 1fr;align-items:stretch}}
 .pill{padding:4px 10px;border-radius:999px;background:var(--blue);color:#fff;font-size:.875rem;font-weight:700}
 .form{display:flex;flex-direction:column;gap:16px}
 .field{display:flex;flex-direction:column;gap:6px;font-weight:600}
