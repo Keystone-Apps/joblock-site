@@ -17,6 +17,7 @@ img{max-width:100%;height:auto;display:block}
 .top-link{font-weight:600;padding:12px 4px;min-height:44px;display:inline-flex;align-items:center}
 .top-tag{font-size:.95rem;font-weight:600;color:var(--ink-3)}
 .hero{padding-top:32px;padding-bottom:40px}
+.brand-line{margin:0 0 8px;font-size:1.125rem;font-weight:700;color:var(--blue)}
 h1{font-size:2.375rem;line-height:1.12;font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
 .hero-sm h1{font-size:2.125rem;line-height:1.15}
 .lead{font-size:1.1875rem;color:var(--ink-2);margin-bottom:24px}
@@ -62,6 +63,7 @@ legend{font-weight:600;margin-bottom:8px;padding:0}
 .bubble{padding:16px;border-radius:16px 16px 16px 4px;background:var(--line);font-size:1.0625rem}
 .foot{background:var(--ink);color:#D1D5DB;padding:32px 0 40px;font-size:1rem}
 .foot a{color:#BFDBFE}.foot a:hover{color:#fff}
+.foot-brand{font-size:1.25rem;font-weight:800;color:#fff}
 .foot-trust{font-size:1.125rem;color:#fff}
 .foot-links{display:flex;flex-wrap:wrap;gap:4px 20px}
 .foot-links a{padding:10px 0;min-height:44px;display:inline-flex;align-items:center}
