@@ -24,6 +24,7 @@ h1{font-size:2.375rem;line-height:1.12;font-weight:800;letter-spacing:-.02em;mar
 .btn:hover{background:var(--blue-dark);color:#fff}
 .btn[disabled]{opacity:.7;cursor:wait}
 .note{font-size:1rem;color:var(--ink-3)}
+.tap{display:inline-block;padding:12px 0;margin:-12px 0}
 .center{text-align:center;margin-top:12px}
 /* Shoshana video story (house cleaning, cleaner texts) */
 .story{margin:0 0 24px}
