@@ -1,18 +1,21 @@
 # No-Chase Client Policy PDF
 
-`src/no-chase-policy/JobLock-No-Chase-Client-Policy.pdf` is 4 pages:
+`src/no-chase-policy/JobLock-No-Chase-Client-Policy.pdf` is 4 pages, all made by
+`make_pdf.py` from one HTML page printed by Chromium (Playwright), in Inter:
 
-1. The policy. This page is the original Chromium-printed page from the first PDF (Dec 2026), copied as-is so its wording never changes.
+1. The policy, with blue blanks to fill in. Rebuilt in HTML in Dec 2026 to match the original printed page.
 2. "The texts that back it up": texts 1–5.
 3. Texts 6–10.
-4. "Tired of sending these yourself?" with Shoshana's quote, the disclosure and the brand line.
-
-Pages 2–4 are an HTML page printed by Chromium (Playwright), in Inter, the same way the original was made.
+4. "Tired of sending these yourself?" with Shoshana's quote, the disclosure, the brand line and a
+   "Start free at getjoblock.com" button that links to https://getjoblock.com/house-cleaning/.
 
 ```sh
-python3 tools/no-chase-pdf/make_texts_pages.py /tmp/texts-pages.pdf
-git show 1e8db32:src/no-chase-policy/JobLock-No-Chase-Client-Policy.pdf > /tmp/original.pdf
-python3 tools/no-chase-pdf/merge.py /tmp/original.pdf /tmp/texts-pages.pdf src/no-chase-policy/JobLock-No-Chase-Client-Policy.pdf
+python3 tools/no-chase-pdf/make_pdf.py src/no-chase-policy/JobLock-No-Chase-Client-Policy.pdf
 ```
 
-`merge.py` takes page 1 from the first file, so running it on the current 4-page PDF also works.
+`src/no-chase-policy/policy-preview.webp` (the page preview and share image) is page 1 at 110 dpi,
+resized to 935 × 1210 and saved as WebP at quality 82:
+
+```sh
+pdftoppm -r 110 -f 1 -l 1 -png src/no-chase-policy/JobLock-No-Chase-Client-Policy.pdf /tmp/prev
+```
