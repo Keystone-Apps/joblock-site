@@ -1,4 +1,19 @@
 {
+  "cleaning-invoice-paid": {
+    "file": "cleaning-invoice-paid-v1.webp",
+    "width": 780,
+    "height": 1688
+  },
+  "cleaning-messages": {
+    "file": "cleaning-messages-v1.webp",
+    "width": 780,
+    "height": 1688
+  },
+  "cleaning-reminder": {
+    "file": "cleaning-reminder-v1.webp",
+    "width": 780,
+    "height": 1688
+  },
   "extra-work": {
     "file": "extra-work-v1.webp",
     "width": 780,
@@ -33,6 +48,21 @@
     "file": "missed-calls-v1.webp",
     "width": 780,
     "height": 1882
+  },
+  "music-invoice-paid": {
+    "file": "music-invoice-paid-v1.webp",
+    "width": 780,
+    "height": 1688
+  },
+  "music-messages": {
+    "file": "music-messages-v1.webp",
+    "width": 780,
+    "height": 1688
+  },
+  "music-reminder": {
+    "file": "music-reminder-v1.webp",
+    "width": 780,
+    "height": 1688
   },
   "no-shows": {
     "file": "no-shows-v1.webp",

@@ -72,21 +72,14 @@
     <div class="plan">
       <h3>Solo</h3>
       <p class="price">$39<span>/mo</span></p>
-      <p class="yearly">Or $32/mo if you pay yearly ($390)</p>
-      <p>1 person · 200 texts a month</p>
+      <p>1 user · 200 texts/mo</p>
     </div>
     <div class="plan plan-pop">
-      <div class="plan-head"><h3>Crew</h3><span class="pill">Most popular</span></div>
+      <h3>Crew</h3>
       <p class="price">$79<span>/mo</span></p>
-      <p class="yearly">Or $66/mo if you pay yearly ($790)</p>
-      <p>Up to 5 people, then $5/mo for each extra person · 500 texts a month · Receipts and bookkeeping</p>
+      <p>Up to 5 users · 500 texts/mo · Receipts and bookkeeping</p>
     </div>
-    <div class="plan">
-      <h3>Business</h3>
-      <p class="price">$149<span>/mo</span></p>
-      <p class="yearly">Or $124/mo if you pay yearly ($1,490)</p>
-      <p>Up to 10 people · 1,000 texts a month · Everything in Crew</p>
-    </div>
+    <!--@@TEXT_LINE@@--><p class="note">More than 5 people? <a class="tap" href="sms:@@PHONE_E164@@">Text Rohit</a> about team pricing.</p><!--@@/TEXT_LINE@@-->
     <p class="strong">Free for 14 days. No card needed. Cancel anytime.</p>
     <a class="btn" href="https://app.getjoblock.com/signup">Start free trial</a>
     <p class="note">When customers pay by card: 3.2% + 30¢ per payment.</p>
@@ -95,7 +88,9 @@
 
 <section class="wrap stack" id="early-access" aria-labelledby="ea-h">
   <h2 id="ea-h" class="h-section">Want help getting set up?</h2>
-  <p>Leave your number and I'll call or text you. We'll set up JobLock together in about 15 minutes. — Rohit</p>
+  <!--@@TEXT_LINE@@--><p>Text me and we'll set up JobLock together in about 15 minutes. — Rohit</p>
+  <a class="btn" href="sms:@@PHONE_E164@@">Text me</a><!--@@/TEXT_LINE@@-->
+  <!--@@NO_TEXT_LINE@@--><p>Leave your number and I'll call or text you. We'll set up JobLock together in about 15 minutes. — Rohit</p>
 
   <form class="form js-form" name="early-access" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company_website" data-done="Got it, {name}. I'll call or text you within 2 business days. — Rohit">
     <input type="hidden" name="form-name" value="early-access">
@@ -128,7 +123,7 @@
     <p class="form-error" role="alert" hidden>Didn't send. Check your signal and tap Try again.</p>
     <button class="btn" type="submit">Call me</button>
   </form>
-  <p class="form-done" role="status" tabindex="-1" hidden></p>
+  <p class="form-done" role="status" tabindex="-1" hidden></p><!--@@/NO_TEXT_LINE@@-->
 </section>
 </main>
 
