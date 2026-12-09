@@ -1,6 +1,7 @@
-import re, html, sys
+import re, html, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from pypdf import PdfReader, PdfWriter
 OUT = sys.argv[1]
 TEXTS = [
  ("Day before", "Hi [Name], it's [your name] from [business]. Reminder that I'll be there tomorrow, [day], at [time]. Reply C to confirm or R to reschedule."),
@@ -13,6 +14,14 @@ TEXTS = [
  ("Payment due", "Hi [Name], thanks for having me today. Your total is [$X]. You can pay by [Venmo, Zelle or the card link]."),
  ("Payment received", "Got it, thank you [Name]. See you on [next date]."),
  ("Asking for a review", "Hi [Name], if you're happy with my work, would you leave a quick review? It helps a small business like mine a lot: [link]"),
+]
+POLICY = [
+ ("Reminders", "We'll text you the day before every clean."),
+ ("Cancelling or moving a clean", "Please give us at least [48] hours' notice. We keep that day just for you, so cancels with less notice are charged [50]% of the clean."),
+ ("If we can't get in", "If no one's home and we can't get in within [15] minutes of the start time, it counts as a late cancel."),
+ ("Paying", "Payment is due [the day of the clean]. We take [card, Venmo, Zelle, cash or check]. We can keep a card on file so you never have to think about it."),
+ ("Late payments", "If payment is more than [3] days late, we'll pause future cleans until it's settled."),
+ ("Life happens", "Everyone gets one free late cancel a year, no questions asked."),
 ]
 def chips(t):
     return re.sub(r'\[([^\]]+)\]', lambda m: f'<span class="b">[{m.group(1)}]</span>', html.escape(t, quote=False))
@@ -45,7 +54,30 @@ li {{ display: grid; grid-template-columns: 28pt 1fr; gap: 10pt; align-items: st
 .disc {{ margin-top: 3pt; color: #475569; font-size: 10.5pt }}
 .line {{ margin-top: 34pt; font-size: 18pt; font-weight: 800; color: #1e3a8a; word-spacing: 2pt }}
 .cta {{ margin-top: 16pt; display: inline-block; padding: 12pt 18pt; border-radius: 10pt; background: #1d4ed8; color: #fff; font-weight: 800; font-size: 15pt; align-self: flex-start }}
+.p1 {{ padding: .6in .72in .5in }}
+.p1 h1 {{ font-family: "Inter Display", Inter, sans-serif; font-size: 28.5pt }}
+.p1 .sub {{ font-size: 11.5pt; line-height: 1.5 }}
+.tip {{ margin-top: 10pt; padding: 10pt 12pt; border-radius: 8pt; background: #eef4ff; font-size: 9.5pt; color: #334155 }}
+.card {{ margin-top: 16pt; padding: 18pt 20pt; border: 1.5pt solid #cbd5e1; border-radius: 12pt }}
+.card h2 {{ font-size: 16.5pt; font-weight: 700; display: flex; align-items: center }}
+.card h2 .b {{ font-size: 16.5pt; font-weight: 500; margin-right: 1pt }}
+.card h3 {{ font-size: 11.5pt; font-weight: 700; color: #1e3a8a; margin-top: 13pt }}
+.card p {{ font-size: 11.5pt; line-height: 1.65; margin-top: 2pt }}
+.card .q {{ margin-top: 13pt }}
+.card .b {{ margin: 0 3pt; white-space: nowrap }}
+a.cta {{ text-decoration: none }}
 </style>
+<section class="pg p1">
+ <p class=eyebrow>The No-Chase Client Policy · For cleaners</p>
+ <h1>Get paid on time. Stop losing days to last-minute cancels.</h1>
+ <p class=sub>Fill in the blue blanks, then send it to every client, new and current. Use the texts on pages 2 and 3 to back it up.</p>
+ <p class=tip>Tip: copy the policy into a text, email or note on your phone, or print it and hand it over at your next clean.</p>
+ <div class=card>
+  <h2><span class="b">[Business name]</span>: How we work together</h2>
+  {''.join(f'<h3>{html.escape(h)}</h3><p>{chips(t)}</p>' for h, t in POLICY)}
+  <p class=q>Questions? Text {chips('[your number]')}. Thank you for trusting us with your home!</p>
+ </div>{FOOT}
+</section>
 <section class=pg>
  <p class=eyebrow>The No-Chase Client Policy · The texts</p>
  <h1>The texts that back it up</h1>
@@ -66,12 +98,15 @@ li {{ display: grid; grid-template-columns: 28pt 1fr; gap: 10pt; align-items: st
   <p class=disc>Shoshana is a JobLock Early Member and received a discount.</p>
  </div>
  <p class=line>You do the work. JobLock handles the rest.</p>
- <p class=cta>Start free at getjoblock.com</p>
+ <a class=cta href="https://getjoblock.com/house-cleaning/">Start free at getjoblock.com</a>
 </div>{FOOT}</section>'''
-src = Path(OUT).with_suffix('.html'); src.write_text(PAGE)
+src = Path(tempfile.mkdtemp()) / 'no-chase-policy.html'; src.write_text(PAGE)
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page()
     pg.goto('file://' + str(src.resolve())); pg.evaluate('document.fonts.ready')
     pg.pdf(path=OUT, format='Letter', print_background=True, prefer_css_page_size=True)
     b.close()
+w = PdfWriter(clone_from=PdfReader(OUT))
+w.add_metadata({'/Title': 'The No-Chase Client Policy, plus the texts that back it up'})
+with open(OUT, 'wb') as f: w.write(f)
 print('ok')
