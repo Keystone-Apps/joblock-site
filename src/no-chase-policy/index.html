@@ -64,6 +64,14 @@
     .her-video { grid-template-columns: 0.9fr 1.1fr; gap: 48px; }
     .bullets { grid-template-columns: repeat(3, 1fr); }
   }
+  .hero-quote { margin: 22px 0 0; padding-left: 16px; border-left: 4px solid var(--blue); }
+  .hero-quote blockquote { font-size: 18px; font-weight: 600; line-height: 1.45; }
+  .hero-quote .name { margin-top: 8px; font-weight: 700; color: var(--muted); font-size: 16px; }
+  .hero-quote .disclose { margin-top: 4px; font-size: 14px; color: var(--muted); }
+  .hero-grid > div { min-width: 0; }
+  h1 { overflow-wrap: break-word; hyphens: auto; }
+  .end { text-align: center; }
+  .end-brand { font-size: 24px; font-weight: 800; line-height: 1.3; }
 </style>
 </head>
 <body>
@@ -73,9 +81,13 @@
     <div class="hero">
       <div class="wrap hero-grid">
         <div>
-          <h1>The No-Chase Client Policy, plus the texts that back it up</h1>
-          <p class="sub">A simple policy for late cancellations and lockouts, and 10 copy-and-paste texts to go with it.</p>
-          <p class="sub">That was your whole day's pay. Get the free No-Chase Client Policy: a fill-in-the-blank cancellation and payment policy, plus 10 texts that get you paid on time without feeling like the bad guy.</p>
+          <h1>Client texted at 11 PM to reschedule tomorrow's cleaning. Again.</h1>
+          <p class="sub">That was your whole day's pay, and it's too late to fill the slot. Get the free No-Chase Client Policy: the rules for cancelling and paying, plus 10 texts that back them up.</p>
+          <figure class="hero-quote">
+            <blockquote>"I showed up at a client's and nobody was there. It was pitch black, dogs were gone. I was like, what is happening?"</blockquote>
+            <figcaption class="name">Shoshana, Sanctuary Cleaners</figcaption>
+            <p class="disclose">Shoshana is a JobLock Early Member and received a discount.</p>
+          </figure>
         </div>
 
         <!-- Netlify Forms: Netlify detects this form at deploy time because of data-netlify="true".
@@ -142,6 +154,12 @@
       <div class="wrap">
         <h3>Get paid on time, without the chasing.</h3>
         <a href="#get-policy">Send me the policy</a>
+      </div>
+    </section>
+
+    <section class="end">
+      <div class="wrap">
+        <p class="end-brand">You do the work. JobLock handles the rest.</p>
       </div>
     </section>
   </main>
