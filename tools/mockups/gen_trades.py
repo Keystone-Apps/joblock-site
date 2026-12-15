@@ -201,4 +201,37 @@ for key, t in TRADES.items():
     page(f'{key}-reminder', app_shell(t, job_screen(t), t['Jobs']), t['Job'])
     page(f'{key}-invoice-paid', app_shell(t, invoice(t), None, floating=True), 'Invoice')
     page(f'{key}-messages', app_shell(t, inbox(t), 'Messages', unread=unread, floating=True), 'Messages')
+def thread():
+    # src/components/messages/ContactHistory.tsx + AutomaticMessageGroup.tsx (production 1ba88f7).
+    # Texts: reminder24hrTemplate and the C reply (replyPresentation) as on production; the invoice text
+    # and the payment receipt as joblock PR #1057 changes them.
+    # Automatic groups are shown opened (after tapping Show).
+    t = TRADES['cleaning']; j = t['job_screen']
+    def auto(label, when, body):
+        return (f'<section class="min-w-0 break-words text-[0.8125rem] text-gray-600 dark:text-gray-300">'
+                f'<button type="button" class="min-h-11 w-full py-2 text-left leading-relaxed" aria-expanded="true">Sent automatically · {label} · {when} · <span class="underline">Hide</span></button>'
+                f'<ol class="ml-4 space-y-3 border-0 pl-2"><li class="whitespace-pre-wrap break-words"><p class="font-medium">{label} · <time>{when}</time> · Text</p><p>{body}</p></li></ol></section>')
+    def bubble(direction, body, when, label=''):
+        side = 'justify-end' if direction == 'out' else 'justify-start'
+        look = 'bg-[var(--accent-primary)] text-[var(--accent-primary-text)]' if direction == 'out' else 'theme-card'
+        lab = f'<strong class="text-green-800 dark:text-green-300"> {label}</strong>' if label else ''
+        return (f'<article class="flex {side}"><div class="max-w-[90%] rounded-lg px-4 py-3 text-base {look}">'
+                f'<p class="whitespace-pre-wrap break-words">{body}{lab}</p><p class="mt-1 text-[0.8125rem] opacity-90"><time>{when}</time></p></div></article>')
+    # Wording from joblock PR #1057 (agent/customer-text-fixes), which Rohit is shipping (Dec 15).
+    invoice = (f'{t["business"]}: Hi Janet, your invoice BCC-0347 for $200.00 is ready. '
+               'Pay here: https://app.getjoblock.com/pay/9f4c2a7e1b6d3f80c5e2a9174d6b3c0e')
+    body = f"""<div class="flex min-h-[70vh] flex-col">
+<header class="space-y-2 border-b theme-border px-4 py-3"><a class="theme-link inline-flex min-h-11 items-center text-base">‹ Messages</a><div class="flex min-w-0 items-start justify-between gap-3"><div class="min-w-0"><h1 class="break-words text-2xl font-bold">{j['name']}</h1></div><a class="theme-link flex min-h-11 min-w-11 shrink-0 flex-col items-center justify-center"><span aria-hidden="true">☎</span>Call</a></div></header>
+<div class="flex-1 space-y-3 px-4 py-4" aria-label="Conversation history">
+{auto('appointment reminder', 'Dec 10, 9:00 AM', j['reminder'])}
+{bubble('in', 'C', 'Dec 10, 9:14 AM', '(Confirmed)')}
+{bubble('out', invoice, 'Dec 11, 12:05 PM')}
+{auto('payment receipt', 'Dec 11, 12:31 PM', t['business'] + ': We got your payment of $200.00. Thank you.')}
+</div>
+<section class="border-t theme-border bg-[var(--bg-page)] p-4"><form class="space-y-2"><div class="flex items-end gap-2"><textarea aria-label="Message" placeholder="Type a message…" rows="2" class="theme-input min-w-0 flex-1 resize-none p-3 text-base"></textarea><button type="submit" disabled class="theme-primary-button min-h-11 px-4 py-3 disabled:opacity-50">Send</button></div></form></section>
+</div>"""
+    page('cleaning-thread', app_shell(t, body, 'Messages'), 'Janet Wilson')
+
+
+thread()
 print('trade screens written')
