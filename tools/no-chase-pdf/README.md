@@ -6,7 +6,7 @@
 1. The policy, with blue blanks to fill in. Rebuilt in HTML in Dec 2026 to match the original printed page.
 2. "The texts that back it up": texts 1–5.
 3. Texts 6–10.
-4. "Tired of sending these yourself?" with Shoshana's quote, the disclosure, the brand line and a
+4. "Tired of sending these yourself?" with Shoshanna's quote, the disclosure, the brand line and a
    "Start free at getjoblock.com" button that links to https://getjoblock.com/house-cleaning/.
 
 ```sh
