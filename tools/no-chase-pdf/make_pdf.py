@@ -94,8 +94,8 @@ a.cta {{ text-decoration: none }}
  <p class=p>JobLock sends your reminders for you, from your business name.</p>
  <div class=quote>
   <q>The whole point of being a business owner isn't about working yourself to the bone. It's about having that work life balance, and JobLock gives me that.</q>
-  <p class=who>Shoshana, Sanctuary Cleaners</p>
-  <p class=disc>Shoshana is a JobLock Early Member and received a discount.</p>
+  <p class=who>Shoshanna, Sanctuary Cleaners</p>
+  <p class=disc>Shoshanna is a JobLock Early Member and received a discount.</p>
  </div>
  <p class=line>You do the work. JobLock handles the rest.</p>
  <a class=cta href="https://getjoblock.com/house-cleaning/">Start free at getjoblock.com</a>
