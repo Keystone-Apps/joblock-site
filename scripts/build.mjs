@@ -14,6 +14,7 @@
 //                        Each is served in place (not redirected).
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
+import { fillNoChase } from './no-chase.mjs';
 import { fileURLToPath } from 'node:url';
 import { buildRealPay } from './real-pay.mjs';
 
@@ -57,7 +58,7 @@ function shotHtml(id, alt, eager) {
 
 function render(html) {
   let first = true;
-  html = html
+  html = fillNoChase(html, root)
     .replace('/*@@SITE_CSS@@*/', css)
     .replace('/*@@SITE_JS@@*/', js)
     .replace(/<!--@@SHOT:([a-z0-9-]+)\|([^@]+)@@-->/g, (_, id, alt) => { const h = shotHtml(id, alt, first); first = false; return h; })
