@@ -26,6 +26,7 @@
 #more[open] summary::before{content:"−"}
 #more .rp-two{padding-top:8px}
 .rp-priv{text-align:center;font-size:1rem;color:var(--ink-3)}
+.rp-hint{font-size:1rem;font-weight:400;color:var(--ink-3);margin:0 0 8px}.rp-f .rp-hint{margin:0}.rp-hint:empty{display:none}
 /* The pay stub */
 .stub{position:relative;background:#fff;color:var(--ink);padding:24px 20px 34px;font-variant-numeric:tabular-nums;filter:drop-shadow(0 14px 24px rgba(8,20,70,.35));-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/20px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/20px 100%;outline:0;scroll-margin-top:12px}
 .stub-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -34,7 +35,8 @@
 .stub .per{font-size:1.125rem;font-weight:600;color:var(--ink-2)}
 .g{flex:none;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;border:5px solid currentColor;font-size:3.25rem;font-weight:800;line-height:1;transform:rotate(-9deg)}
 .g-a,.g-b{color:#15803D}.g-c{color:#A35200}.g-d,.g-f{color:var(--red)}
-.verdict{font-size:1.1875rem;font-weight:700;line-height:1.35;margin:16px 0}
+.verdict{font-size:1.1875rem;font-weight:700;line-height:1.35;margin:16px 0 6px}
+.wnote{font-size:1rem;line-height:1.4;color:var(--ink-3);margin-bottom:16px}
 .stub dl{margin:0;border-top:2px dashed #9CA3AF;padding-top:10px}
 .stub dl div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;padding:5px 0;font-size:1.0625rem}
 .stub dt{color:var(--ink-2);flex:1 1 7rem}.stub dd{margin:0;font-weight:600;white-space:nowrap}

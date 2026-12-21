@@ -33,7 +33,7 @@
     <div class="rp-ask">
       @@SHARED@@
       <h1>What did you really make?</h1>
-      <p class="rp-lead">Type in your last <span data-w="unit">@@UNIT@@</span>. See your real pay per hour, a grade for the price, and what to charge next time.</p>
+      <p class="rp-lead">Type in your last <span data-w="unit"></span>. See your real pay per hour, a grade for the price, and what to charge next time.</p>
       <nav class="rp-trades" aria-label="Your trade">@@TRADES@@</nav>
       <form id="rp" novalidate>
         <div class="rp-two">
@@ -41,21 +41,23 @@
           <label class="rp-f" for="hours"><span>Your hours there</span><span class="rp-in"><input id="hours" inputmode="decimal" autocomplete="off"><i>hr</i></span></label>
         </div>
         <fieldset>
-          <legend>Driving, there and back</legend>
+          <legend data-w="drive"></legend>
+          <p class="rp-hint" id="driveHint" data-w="driveHint"></p>
           <div class="rp-two">
-            <label class="rp-f" for="driveMin"><span class="rp-sub">Minutes</span><span class="rp-in"><input id="driveMin" inputmode="decimal" autocomplete="off"><i>min</i></span></label>
+            <label class="rp-f" for="driveMin"><span class="rp-sub">Minutes</span><span class="rp-in"><input id="driveMin" aria-describedby="driveHint" inputmode="decimal" autocomplete="off"><i>min</i></span></label>
             <label class="rp-f" for="miles"><span class="rp-sub">Miles</span><span class="rp-in"><input id="miles" inputmode="decimal" autocomplete="off"><i>mi</i></span></label>
           </div>
         </fieldset>
-        <label class="rp-f" for="supplies"><span data-w="ask">@@ASK@@</span><span class="rp-in"><i>$</i><input id="supplies" inputmode="decimal" autocomplete="off"></span></label>
+        <label class="rp-f" for="supplies"><span data-w="ask"></span><small class="rp-hint" data-w="askHint"></small><span class="rp-in"><i>$</i><input id="supplies" inputmode="decimal" autocomplete="off"></span></label>
         <details id="more">
-          <summary>Add helpers, fees and monthly bills</summary>
+          <summary>Add your crew, fees and monthly bills</summary>
           <div class="rp-two">
-            <label class="rp-f" for="helper"><span class="rp-sub">Paid to helpers</span><span class="rp-in"><i>$</i><input id="helper" inputmode="decimal" autocomplete="off"></span></label>
-            <label class="rp-f" for="fees"><span class="rp-sub">Card and lead fees</span><span class="rp-in"><i>$</i><input id="fees" inputmode="decimal" autocomplete="off"></span></label>
+            <label class="rp-f" for="helper"><span class="rp-sub" data-w="crewPaid"></span><span class="rp-in"><i>$</i><input id="helper" inputmode="decimal" autocomplete="off"></span></label>
+            <label class="rp-f" for="helperHours"><span class="rp-sub" data-w="crewHours"></span><span class="rp-in"><input id="helperHours" inputmode="decimal" autocomplete="off"><i>hr</i></span></label>
+            <label class="rp-f" for="fees"><span class="rp-sub" data-w="feesAsk"></span><span class="rp-in"><i>$</i><input id="fees" inputmode="decimal" autocomplete="off"></span></label>
             <label class="rp-f" for="monthly"><span class="rp-sub">Monthly bills (insurance, phone)</span><span class="rp-in"><i>$</i><input id="monthly" inputmode="decimal" autocomplete="off"></span></label>
-            <label class="rp-f" for="perMonth"><span class="rp-sub"><span data-w="Units">@@UNITS_CAP@@</span> you do a month</span><span class="rp-in"><input id="perMonth" inputmode="numeric" autocomplete="off"></span></label>
-            <label class="rp-f" for="adminMin"><span class="rp-sub">Time texting, estimating, invoicing</span><span class="rp-in"><input id="adminMin" inputmode="decimal" autocomplete="off"><i>min</i></span></label>
+            <label class="rp-f" for="perMonth"><span class="rp-sub"><span data-w="Units"></span> you do a month</span><span class="rp-in"><input id="perMonth" inputmode="numeric" autocomplete="off"></span></label>
+            <label class="rp-f" for="adminMin"><span class="rp-sub" data-w="adminAsk"></span><span class="rp-in"><input id="adminMin" inputmode="decimal" autocomplete="off"><i>min</i></span></label>
           </div>
         </details>
         <p id="err" class="form-error" role="alert" hidden></p>
@@ -105,12 +107,13 @@
 </section>
 
 <section class="rp-wrap rp-facts">
-  <h2><span data-w="needs">@@NEEDS@@</span></h2>
-  <p id="tb-note">@@TABLE_NOTE@@</p>
+  <h2><span data-w="needs"></span></h2>
+  <p data-w="tableNote"></p>
   <div id="tb" class="rp-bars">@@TABLE@@</div>
   <h2>How the grade works</h2>
+  <p>Got a crew? We count everyone's hours, so the grade is for the price, not just your part of the day.</p>
   <p>We take what you charged and subtract supplies, miles and other costs. We also subtract the half of Social Security and Medicare a boss would pay. Then we divide by all your time, driving included. The result is before income tax, like the hourly wage on a job ad.</p>
-  <p>Then we compare it with the middle hourly wage for someone with a boss: <strong id="w-line">@@WAGE_LINE@@</strong></p>
+  <p>Then we compare it with the middle wage for people who do the work for someone else: <strong data-w="wageLine"></strong></p>
   <ul class="rp-scale">
     <li><b class="g-a">A</b>2 times that wage or more</li>
     <li><b class="g-b">B</b>1.5 to 2 times</li>
@@ -119,7 +122,7 @@
     <li><b class="g-f">F</b>Less than that wage</li>
   </ul>
   <p>The letters are JobLock's own scale, not an industry rule. You need more than an employee's wage because nobody pays you for sick days, vacation or slow weeks. Wages differ by area, so set your own target.</p>
-  <p class="note">Sources: wages from the <a href="@@WAGE_SRC@@">Bureau of Labor Statistics, May 2025</a> (U.S. medians). Miles at the <a href="@@MILE_SRC@@">IRS business rate of @@CPM@@¢</a>, for gas, wear and insurance. If car insurance is in your monthly bills, leave it out so it isn't counted twice. Checked @@CHECKED@@. This is a guide, not tax advice.</p>
+  <p class="note">Sources: wages from the <a href="@@WAGE_SRC@@">Bureau of Labor Statistics, May 2025</a> (U.S. medians), and top 10% pay from the <a href="@@TOP_SRC@@">Bureau</a> and <a href="@@ONET_SRC@@">O*NET</a>. Miles at the <a href="@@MILE_SRC@@">IRS business rate of @@CPM@@¢</a>, for gas, wear and insurance. If car insurance is in your monthly bills, leave it out so it isn't counted twice. Checked @@CHECKED@@. This is a guide, not tax advice.</p>
 </section>
 </main>
 <footer class="foot">

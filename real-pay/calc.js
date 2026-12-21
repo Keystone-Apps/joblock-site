@@ -32,26 +32,53 @@ var RealPay = (function () {
   // The hourly pay a B needs, rounded up to a whole dollar.
   function target(wage) { return Math.ceil(wage * 1.5); }
 
+  // With a crew, the price is graded on everyone's time: what's left before
+  // the crew is paid, divided by all the hours worked. Otherwise an owner who
+  // stops by for 15 minutes would "make" $500 an hour.
+  function labor(i, c) {
+    var crew = c.helper > 0 && i.helperHours > 0;
+    return { crew: crew, other: c.supplies + c.miles + c.fees + c.bills + (crew ? 0 : c.helper), mins: minutes(i) + (crew ? i.helperHours * 60 : 0) };
+  }
+
   function check(i, wage, centsPerMile) {
-    var c = costs(i, centsPerMile);
-    var charge = cents(i.charge);
-    var spent = c.supplies + c.miles + c.helper + c.fees + c.bills;
-    var left = charge - spent;
-    var tax = left > 0 ? Math.round(left * EXTRA_TAX) : 0;
-    var mins = minutes(i);
-    var keep = left - tax;
-    var hourly = Math.round(keep * 60 / mins);
-    return { charge: charge, costs: c, spent: spent, tax: tax, keep: keep, mins: mins, hourly: hourly, grade: grade(hourly, wage) };
+    var c = costs(i, centsPerMile), l = labor(i, c), charge = cents(i.charge);
+    var pool = charge - l.other;
+    var tax = pool > 0 ? Math.round(pool * EXTRA_TAX) : 0;
+    var hourly = Math.round((pool - tax) * 60 / l.mins);
+    return { charge: charge, costs: c, crew: l.crew, spent: l.other + (l.crew ? c.helper : 0), tax: tax, keep: pool - tax - (l.crew ? c.helper : 0), mins: l.mins, hourly: hourly, grade: grade(hourly, wage) };
   }
 
   // Lowest price, in whole $5 steps, that pays `perHour` dollars an hour.
   function priceFor(i, perHour, centsPerMile) {
-    var c = costs(i, centsPerMile);
-    var spent = c.supplies + c.miles + c.helper + c.fees + c.bills;
-    var need = perHour * 100 * minutes(i) / 60 / (1 - EXTRA_TAX) + spent;
+    var l = labor(i, costs(i, centsPerMile));
+    var need = perHour * 100 * l.mins / 60 / (1 - EXTRA_TAX) + l.other;
     return Math.ceil((need - 1e-6) / 500) * 500;
   }
 
-  return { check: check, priceFor: priceFor, target: target, grade: grade, SCALE: SCALE };
+  // The price table: jobs over 8 hours are driven to once per day.
+  function table(t, centsPerMile) {
+    return t.table.map(function (h) {
+      var days = Math.ceil(h / 8);
+      return [h, priceFor({ hours: h, driveMin: t.ex.driveMin * days, miles: t.ex.miles * days, supplies: t.ex.supplies }, target(t.wage), centsPerMile)];
+    });
+  }
+
+  function an(s) { return (/^[aeiou]|^HVAC/i.test(s) ? 'an ' : 'a ') + s; }
+  function wageNote(t) { return 'U.S. middle, ' + t.wageNote + ', before overtime. The top 10% make about $' + Math.round(t.top) + ' or more.'; }
+
+  // Every word on the page that changes with the trade.
+  function words(t) {
+    var days = t.table[t.table.length - 1] > 8;
+    return {
+      unit: t.unit, ask: t.ask, askHint: t.askHint || '', drive: t.drive || 'Driving, there and back', driveHint: t.driveHint,
+      Units: t.units.charAt(0).toUpperCase() + t.units.slice(1), crewPaid: 'Paid to ' + t.crew, crewHours: (t.crew === 'crew' ? 'Crew' : 'Their') + ' hours, all together',
+      feesAsk: t.feesAsk, adminAsk: t.adminAsk,
+      needs: 'What ' + an(t.unit) + ' needs to cost for a B',
+      tableNote: 'For one person, with ' + t.ex.driveMin + ' minutes and ' + t.ex.miles + ' miles of driving' + (days ? ' each 8-hour day' : '') + ', plus $' + t.ex.supplies + ' in ' + t.supplies.toLowerCase() + '. Pays at least $' + target(t.wage) + ' an hour.',
+      wageLine: '$' + t.wage.toFixed(2) + ' an hour for ' + t.worker + 's. ' + wageNote(t)
+    };
+  }
+
+  return { check: check, table: table, words: words, wageNote: wageNote, priceFor: priceFor, target: target, grade: grade, SCALE: SCALE };
 })();
 if (typeof module !== 'undefined') module.exports = RealPay;

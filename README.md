@@ -48,7 +48,7 @@ Netlify › Forms. Two forms: `early-access` (contractors) and `launch-notify` (
 
 A free tool: type in one job, see real pay per hour, a grade and what to charge next time. It has no sign-up and sends no prices anywhere.
 
-- Wages, the IRS mileage rate and trade words: `real-pay/data.json`. **Update `mileage` each January, and wages each May.** Update `checked` too.
+- Wages, the IRS mileage rate and trade words: `real-pay/data.json`. **Update `mileage` each January, and `wage` and `top` (top 10% pay) each May.** Update `checked` too.
 - The math: `real-pay/calc.js`. Tests: `node scripts/build.mjs && node --test test/*.test.mjs`.
 - Page: `real-pay/page.html`, `page.css`, `page.js`. `scripts/real-pay.mjs` makes a page per trade, and one per grade so a shared link shows that grade.
 - Preview pictures: `python3 tools/real-pay/make-og.py` after adding a trade.

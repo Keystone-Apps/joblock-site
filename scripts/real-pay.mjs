@@ -13,27 +13,26 @@ export function buildRealPay({ root, out, render }) {
   const RealPay = createRequire(import.meta.url)(join(dir, 'calc.js'));
   const template = read('page.html');
   const slugs = Object.keys(data.trades);
-  const an = (s) => (/^[aeiou]|^HVAC/i.test(s) ? 'an ' : 'a ') + s;
   const usd = (c) => '$' + (c / 100).toLocaleString('en-US');
 
   function page({ slug, path, canonical, title, ogTitle, ogImage, shared = '' }) {
     const t = data.trades[slug];
     const material = t.supplies.toLowerCase();
-    const target = RealPay.target(t.wage);
-    const rows = t.table.map((h) => [h, RealPay.priceFor({ ...t.ex, hours: h }, target, data.mileage.centsPerMile)]);
+    const rows = RealPay.table(t, data.mileage.centsPerMile);
     const max = rows.at(-1)[1];
     const fill = {
       TITLE: title, DESC: `Free price grader. Type in one ${t.unit} and see what you really made an hour after driving, miles and ${material}, and what to charge next time. No sign-up.`,
       CANONICAL: SITE + canonical, URL: SITE + path, OG_TITLE: ogTitle, OG_IMAGE: ogImage,
-      UNIT: t.unit, UNITS_CAP: t.units[0].toUpperCase() + t.units.slice(1), ASK: t.ask, SHARED: shared, SLUG: slug,
+      UNIT: t.unit, SHARED: shared, SLUG: slug,
       TRADES: slugs.map((s) => `<a href="/real-pay/${s}/" data-t="${s}"${s === slug ? ' aria-current="true"' : ''}>${data.trades[s].label}</a>`).join(''),
-      NEEDS: `What ${an(t.unit)} needs to cost for a B`,
-      TABLE_NOTE: `For ${t.ex.driveMin} minutes and ${t.ex.miles} miles of driving, plus $${t.ex.supplies} in ${material}. Pays at least $${target} an hour.`,
       TABLE: rows.map(([h, p]) => `<div><span>${h} ${h === 1 ? 'hour' : 'hours'}</span><b style="width:${Math.round(p / max * 100)}%">${usd(p)}</b></div>`).join(''),
-      WAGE_LINE: `$${t.wage.toFixed(2)} an hour for ${an(t.worker)}.`,
-      WAGE_SRC: data.wageSource, MILE_SRC: data.mileage.source, CPM: data.mileage.centsPerMile, CHECKED: data.checked,
+      WAGE_SRC: data.wageSource, TOP_SRC: data.topSource, ONET_SRC: data.topSource2, MILE_SRC: data.mileage.source, CPM: data.mileage.centsPerMile, CHECKED: data.checked,
     };
-    let html = template.replace(/@@([A-Z_]+)@@/g, (m, k) => (k in fill ? fill[k] : m))
+    const words = RealPay.words(t);
+    let html = template.replace(/<(\w+)([^>]*) data-w="(\w+)"([^>]*)><\/\1>/g, (m, tag, before, k, after) => {
+      if (!(k in words)) throw new Error(`No word "${k}"`);
+      return `<${tag}${before} data-w="${k}"${after}>${words[k]}</${tag}>`;
+    }).replace(/@@([A-Z_]+)@@/g, (m, k) => (k in fill ? fill[k] : m))
       .replace('/*@@PAGE_CSS@@*/', () => read('page.css'))
       .replace('/*@@CALC@@*/', () => read('calc.js'))
       .replace('/*@@DATA@@*/', () => JSON.stringify(data))
