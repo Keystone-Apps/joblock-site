@@ -1,0 +1,11 @@
+{
+  "name": "joblock-site",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "10.7.13"
+  }
+}

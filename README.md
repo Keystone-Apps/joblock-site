@@ -52,3 +52,5 @@ A free tool: type in one job, see real pay per hour, a grade and what to charge 
 - The math: `real-pay/calc.js`. Tests: `node scripts/build.mjs && node --test test/*.test.mjs`.
 - Page: `real-pay/page.html`, `page.css`, `page.js`. `scripts/real-pay.mjs` makes a page per trade, and one per grade so a shared link shows that grade.
 - Preview pictures: `python3 tools/real-pay/make-og.py` after adding a trade.
+
+Counting: `netlify/functions/real-pay-count.mjs` keeps anonymous totals in Netlify Blobs. Set `STATS_KEY` in Netlify, then open `/.netlify/functions/real-pay-count?key=…`. Watch `fromSharePct`.
