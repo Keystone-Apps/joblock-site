@@ -15,6 +15,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildRealPay } from './real-pay.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(root, 'src');
@@ -98,6 +99,7 @@ function walk(dir) {
   }
 }
 walk(src);
+buildRealPay({ root, out, render });
 
 for (const w of warnings) console.warn('⚠ ' + w);
 console.log(`Built dist/ — text line ${showText ? 'ON' : 'OFF'}, ${Object.keys(shots).length} screenshots.`);

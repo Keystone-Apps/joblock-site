@@ -43,3 +43,25 @@ Netlify › Forms. Two forms: `early-access` (contractors) and `launch-notify` (
 ## Convention QR
 
 `python3 scripts/make-qr.py` makes `convention/joblock-investors-qr.png`, a phone-screen image pointing to `https://getjoblock.com/investors?src=phone`.
+
+## Price grader (`/real-pay`)
+
+A free tool: type in one job, see real pay per hour, a grade and what to charge next time. It has no sign-up and sends no prices anywhere.
+
+- Wages, the IRS mileage rate and trade words: `real-pay/data.json`. **Update `mileage` each January, and `wage` and `top` (top 10% pay) each May.** Update `checked` too.
+- The math: `real-pay/calc.js`. Tests: `node scripts/build.mjs && node --test test/*.test.mjs`.
+- Page: `real-pay/page.html`, `page.css`, `page.js`. `scripts/real-pay.mjs` makes a page per trade, and one per grade so a shared link shows that grade.
+- Preview pictures: `python3 tools/real-pay/make-og.py` after adding a trade.
+
+Counting: `netlify/functions/real-pay-count.mjs` keeps anonymous totals in Netlify Blobs. Set `STATS_KEY` in Netlify, then open `/.netlify/functions/real-pay-count?key=…`. Watch `fromSharePct`.
+
+Use a different link for each channel, so the totals show which one works:
+
+| Channel | Link |
+|---|---|
+| Facebook groups | `https://getjoblock.com/real-pay/house-cleaning/?src=fb` |
+| DMs | `https://getjoblock.com/real-pay/house-cleaning/?src=dm` |
+| Coaches | `https://getjoblock.com/real-pay/house-cleaning/?src=coach` |
+| Videos | `https://getjoblock.com/real-pay/house-cleaning/?src=video` |
+
+The grader's own share buttons use `share`. Anything else counts as `other`.
