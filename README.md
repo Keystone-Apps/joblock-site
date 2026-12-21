@@ -36,6 +36,13 @@ Put each screenshot in `src/shots/` and list it in `src/shots/shots.json`:
 
 Ids: `no-shows`, `missed-calls`, `extra-work`, `invoice-paid`, `messages`, `inv-on-my-way`, `inv-approve`, `inv-portal`. A missing one shows a gray box. Give a changed screenshot a new file name (`-v2`), since screenshots are cached for a year.
 
+## No-Chase Client Policy (`/no-chase-policy`)
+
+A cleaner fills in her rules once, and the policy and 10 texts fill themselves in. No sign-up. The email form lower down is optional.
+
+- The words live once in `no-chase/content.json`. The page and the PDF both use it, so after a change also remake the PDF (`tools/no-chase-pdf/README.md`).
+- `no-chase/fill.js` fills the words, `no-chase/page.js` runs the page. Tests: `node scripts/build.mjs && node --test test/*.test.mjs`.
+
 ## Form entries
 
 Netlify › Forms. Two forms: `early-access` (contractors) and `launch-notify` (investors). Email alerts: Forms › Form notifications › Add notification › Email.

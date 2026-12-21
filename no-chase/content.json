@@ -1,0 +1,27 @@
+{
+  "blanks": {
+    "business": "Business name", "me": "your name", "phone": "your number",
+    "notice": "48", "fee": "50% of the price", "wait": "15", "due": "the day of the clean", "pay": "card, Venmo, Zelle, cash or check", "lateDays": "3"
+  },
+  "policy": [
+    { "h": "Reminders", "p": "<We|I>'ll text you the day before every clean." },
+    { "h": "Cancelling or moving a clean", "p": "Please give <us|me> at least {notice} hours' notice. <We|I> keep that day just for you, so cancels with less notice are charged {fee}." },
+    { "h": "If <we|I> can't get in", "p": "If no one's home and <we|I> can't get in within {wait} minutes of the start time, it counts as a late cancel." },
+    { "h": "Paying", "p": "Payment is due {due}. <We|I> take {pay}.", "card": " <We|I> can keep a card on file so you never have to think about it." },
+    { "h": "Late payments", "p": "If payment is more than {lateDays} days late, <we|I>'ll pause future cleans until it's settled." },
+    { "h": "Life happens", "p": "Everyone gets one free late cancel a year, no questions asked.", "only": "free" }
+  ],
+  "end": "Questions? Text {phone}. Thank you for trusting <us|me> with your home!",
+  "texts": [
+    { "h": "Day before", "p": "Hi [Name], it's {me} from {business}. Reminder that <we|I>'ll be there tomorrow, [day], at [time]. Reply C to confirm or R to reschedule." },
+    { "h": "On my way", "p": "Hi [Name], <we're|I'm> on <our|my> way and should be there around [time]." },
+    { "h": "Running late", "p": "Hi [Name], <we're|I'm> running about [15] minutes behind. Sorry for the wait. <We|I>'ll still finish everything on your list." },
+    { "h": "Need to reschedule", "p": "Hi [Name], <we|I> need to move your cleaning on [day]. Would [new day] at [time] work instead?" },
+    { "h": "Locked out", "p": "Hi [Name], <we're|I'm> at your door for our [time] cleaning and can't get in. <We|I>'ll wait {wait} minutes. Can you let <us|me> in or tell <us|me> where the key is?" },
+    { "h": "Late cancellation", "p": "Hi [Name], thanks for letting <us|me> know. Cancels with less than {notice} hours' notice are charged {fee}, as in <our|my> policy. Want <us|me> to book your next cleaning now?" },
+    { "h": "Payment due", "p": "Hi [Name], thanks for having <us|me> today. Your total is [$X]. You can pay by {pay}." },
+    { "h": "Payment is late", "p": "Hi [Name], a quick note that [$X] for your [day] cleaning is still open. You can pay by {pay}. Thank you." },
+    { "h": "Payment received", "p": "Got it, thank you [Name]. See you on [next date]." },
+    { "h": "Asking for a review", "p": "Hi [Name], if you're happy with <our|my> work, would you leave a quick review? It helps a small business like <ours|mine> a lot: [link]" }
+  ]
+}

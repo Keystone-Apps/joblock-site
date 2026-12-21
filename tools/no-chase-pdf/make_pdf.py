@@ -1,28 +1,16 @@
-import re, html, sys, tempfile
+import json, re, html, sys, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
 OUT = sys.argv[1]
-TEXTS = [
- ("Day before", "Hi [Name], it's [your name] from [business]. Reminder that I'll be there tomorrow, [day], at [time]. Reply C to confirm or R to reschedule."),
- ("Morning of", "Hi [Name], I'm on schedule for [time] today. Please leave the [key/code] where we agreed. See you soon."),
- ("On my way", "Hi [Name], I'm on my way and should be there around [time]."),
- ("Running late", "Hi [Name], I'm running about [15] minutes behind. Sorry for the wait. I'll still finish everything on your list."),
- ("Need to reschedule", "Hi [Name], I need to move your cleaning on [day]. Would [new day] at [time] work instead?"),
- ("Late cancellation", "Hi [Name], thanks for letting me know. Cancellations within [24] hours have a [$X] fee, as in my policy. Want me to book your next cleaning now?"),
- ("Locked out", "Hi [Name], I'm at your door for our [time] cleaning and can't get in. I'll wait [15] minutes. Can you let me in or tell me where the key is?"),
- ("Payment due", "Hi [Name], thanks for having me today. Your total is [$X]. You can pay by [Venmo, Zelle or the card link]."),
- ("Payment received", "Got it, thank you [Name]. See you on [next date]."),
- ("Asking for a review", "Hi [Name], if you're happy with my work, would you leave a quick review? It helps a small business like mine a lot: [link]"),
-]
-POLICY = [
- ("Reminders", "We'll text you the day before every clean."),
- ("Cancelling or moving a clean", "Please give us at least [48] hours' notice. We keep that day just for you, so cancels with less notice are charged [50]% of the clean."),
- ("If we can't get in", "If no one's home and we can't get in within [15] minutes of the start time, it counts as a late cancel."),
- ("Paying", "Payment is due [the day of the clean]. We take [card, Venmo, Zelle, cash or check]. We can keep a card on file so you never have to think about it."),
- ("Late payments", "If payment is more than [3] days late, we'll pause future cleans until it's settled."),
- ("Life happens", "Everyone gets one free late cancel a year, no questions asked."),
-]
+# The words live in no-chase/content.json, shared with the web page.
+C = json.loads((Path(__file__).resolve().parents[2] / 'no-chase/content.json').read_text())
+def words(t, team):
+    t = re.sub(r'<([^|>]*)\|([^>]*)>', lambda m: m.group(1 if team else 2), t)
+    return re.sub(r'\{(\w+)\}', lambda m: f"[{C['blanks'][m.group(1)]}]", t)
+TEXTS = [(t['h'], words(t['p'], False)) for t in C['texts']]
+POLICY = [(words(x['h'], True), words(x['p'] + x.get('card', ''), True)) for x in C['policy']]
+END = words(C['end'], True)
 def chips(t):
     return re.sub(r'\[([^\]]+)\]', lambda m: f'<span class="b">[{m.group(1)}]</span>', html.escape(t, quote=False))
 def items(rng):
@@ -75,7 +63,7 @@ a.cta {{ text-decoration: none }}
  <div class=card>
   <h2><span class="b">[Business name]</span>: How we work together</h2>
   {''.join(f'<h3>{html.escape(h)}</h3><p>{chips(t)}</p>' for h, t in POLICY)}
-  <p class=q>Questions? Text {chips('[your number]')}. Thank you for trusting us with your home!</p>
+  <p class=q>{chips(END)}</p>
  </div>{FOOT}
 </section>
 <section class=pg>
