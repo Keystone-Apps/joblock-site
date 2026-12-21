@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@</title>
+<meta name="description" content="@@DESC@@">
+<link rel="canonical" href="@@CANONICAL@@">
+<meta property="og:type" content="website">
+<meta property="og:url" content="@@URL@@">
+<meta property="og:title" content="@@OG_TITLE@@">
+<meta property="og:description" content="Type in one @@UNIT@@. See what you made an hour after the drive, the miles and the supplies. Free, no sign-up.">
+<meta property="og:image" content="https://getjoblock.com/real-pay/og/@@OG_IMAGE@@.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1D4ED8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+/*@@SITE_CSS@@*/
+/*@@PAGE_CSS@@*/
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the grader</a>
+<header class="top"><div class="rp-wrap top-row">
+  <a class="brand" href="/"><span class="mark" aria-hidden="true">JL</span>JobLock</a>
+  <span class="top-tag">Free. No sign-up.</span>
+</div></header>
+<main id="main">
+<section class="rp-band">
+  <div class="rp-wrap rp-grid">
+    <div class="rp-ask">
+      @@SHARED@@
+      <h1>What did you really make?</h1>
+      <p class="rp-lead">Type in your last <span data-w="unit">@@UNIT@@</span>. See your real pay per hour, a grade for the price, and what to charge next time.</p>
+      <nav class="rp-trades" aria-label="Your trade">@@TRADES@@</nav>
+      <form id="rp" novalidate>
+        <div class="rp-two">
+          <label class="rp-f" for="charge"><span>What you charged</span><span class="rp-in"><i>$</i><input id="charge" inputmode="decimal" autocomplete="off"></span></label>
+          <label class="rp-f" for="hours"><span>Your hours there</span><span class="rp-in"><input id="hours" inputmode="decimal" autocomplete="off"><i>hr</i></span></label>
+        </div>
+        <fieldset>
+          <legend>Driving, there and back</legend>
+          <div class="rp-two">
+            <label class="rp-f" for="driveMin"><span class="rp-sub">Minutes</span><span class="rp-in"><input id="driveMin" inputmode="decimal" autocomplete="off"><i>min</i></span></label>
+            <label class="rp-f" for="miles"><span class="rp-sub">Miles</span><span class="rp-in"><input id="miles" inputmode="decimal" autocomplete="off"><i>mi</i></span></label>
+          </div>
+        </fieldset>
+        <label class="rp-f" for="supplies"><span data-w="ask">@@ASK@@</span><span class="rp-in"><i>$</i><input id="supplies" inputmode="decimal" autocomplete="off"></span></label>
+        <details id="more">
+          <summary>Add helpers, fees and monthly bills</summary>
+          <div class="rp-two">
+            <label class="rp-f" for="helper"><span class="rp-sub">Paid to helpers</span><span class="rp-in"><i>$</i><input id="helper" inputmode="decimal" autocomplete="off"></span></label>
+            <label class="rp-f" for="fees"><span class="rp-sub">Card and lead fees</span><span class="rp-in"><i>$</i><input id="fees" inputmode="decimal" autocomplete="off"></span></label>
+            <label class="rp-f" for="monthly"><span class="rp-sub">Monthly bills (insurance, phone)</span><span class="rp-in"><i>$</i><input id="monthly" inputmode="decimal" autocomplete="off"></span></label>
+            <label class="rp-f" for="perMonth"><span class="rp-sub"><span data-w="Units">@@UNITS_CAP@@</span> you do a month</span><span class="rp-in"><input id="perMonth" inputmode="numeric" autocomplete="off"></span></label>
+            <label class="rp-f" for="adminMin"><span class="rp-sub">Time texting, estimating, invoicing</span><span class="rp-in"><input id="adminMin" inputmode="decimal" autocomplete="off"><i>min</i></span></label>
+          </div>
+        </details>
+        <p id="err" class="form-error" role="alert" hidden></p>
+        <button class="btn" type="submit">Grade my price</button>
+        <p class="rp-priv">Your numbers stay on this phone. We never see them.</p>
+        <noscript><p class="form-error">This page needs JavaScript to do the math. The price table below works without it.</p></noscript>
+      </form>
+    </div>
+    <div class="rp-out">
+      <article id="stub" class="stub" tabindex="-1" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<section id="next" hidden>
+  <div class="rp-wrap rp-next">
+    <div class="rp-price">
+      <h2 id="p-head"></h2>
+      <p id="p-why"></p>
+      <div class="rp-step">
+        <span id="t-lab">Your target per hour</span>
+        <div role="group" aria-labelledby="t-lab"><button type="button" id="less" aria-label="Lower the target by $1">−</button><output id="tgt" aria-live="polite"></output><button type="button" id="plus" aria-label="Raise the target by $1">+</button></div>
+      </div>
+      <p id="p-gain" class="strong"></p>
+      <p id="p-alt"></p>
+    </div>
+    <div class="rp-text" id="textbox">
+      <h2 id="m-head"></h2>
+      <p id="msg" class="bubble"></p>
+      <button type="button" class="rp-btn2" id="copy">Copy the text</button>
+      <p class="note">You send it from your own phone. Change anything you like.</p>
+    </div>
+  </div>
+  <div class="rp-share"><div class="rp-wrap rp-share-in">
+    <div><h2 id="s-head"></h2><p>Send them the grader. Your prices never go with it.</p></div>
+    <div class="rp-sb"><button type="button" class="btn" id="send"></button>
+    <button type="button" class="rp-btn2" id="share"></button></div>
+    <p id="s-done" role="status"></p>
+  </div></div>
+  <div class="rp-wrap rp-jl">
+    <h2 id="j-head"></h2>
+    <p id="j-body"></p>
+    <a class="btn" id="trial" href="https://app.getjoblock.com/signup?utm_source=real-pay">Start free trial</a>
+    <p class="note">Free for 14 days. No card needed. Cancel anytime. Plans start at $39 a month.</p>
+    <p id="nochase"><a class="text-link" href="/no-chase-policy">Or get the free No-Chase Client Policy</a></p>
+  </div>
+</section>
+
+<section class="rp-wrap rp-facts">
+  <h2><span data-w="needs">@@NEEDS@@</span></h2>
+  <p id="tb-note">@@TABLE_NOTE@@</p>
+  <div id="tb" class="rp-bars">@@TABLE@@</div>
+  <h2>How the grade works</h2>
+  <p>We take what you charged and subtract supplies, miles and other costs. We also subtract the half of Social Security and Medicare a boss would pay. Then we divide by all your time, driving included. The result is before income tax, like the hourly wage on a job ad.</p>
+  <p>Then we compare it with the middle hourly wage for someone with a boss: <strong id="w-line">@@WAGE_LINE@@</strong></p>
+  <ul class="rp-scale">
+    <li><b class="g-a">A</b>2 times that wage or more</li>
+    <li><b class="g-b">B</b>1.5 to 2 times</li>
+    <li><b class="g-c">C</b>1.25 to 1.5 times</li>
+    <li><b class="g-d">D</b>1 to 1.25 times</li>
+    <li><b class="g-f">F</b>Less than that wage</li>
+  </ul>
+  <p>The letters are JobLock's own scale, not an industry rule. You need more than an employee's wage because nobody pays you for sick days, vacation or slow weeks. Wages differ by area, so set your own target.</p>
+  <p class="note">Sources: wages from the <a href="@@WAGE_SRC@@">Bureau of Labor Statistics, May 2025</a> (U.S. medians). Miles at the <a href="@@MILE_SRC@@">IRS business rate of @@CPM@@¢</a>, for gas, wear and insurance. If car insurance is in your monthly bills, leave it out so it isn't counted twice. Checked @@CHECKED@@. This is a guide, not tax advice.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="rp-wrap stack">
+    <p class="foot-brand">You do the work. JobLock handles the rest.</p>
+    <!--@@TEXT_LINE@@--><p class="foot-trust">Built by Rohit (Roy) in Ohio. Questions? Text me at <a href="sms:@@PHONE_E164@@">@@PHONE_DISPLAY@@</a>.</p><!--@@/TEXT_LINE@@-->
+    <!--@@NO_TEXT_LINE@@--><p class="foot-trust">Built by Rohit (Roy) in Ohio. Questions? <a href="/#early-access">Use the form</a> and I'll get back to you.</p><!--@@/NO_TEXT_LINE@@-->
+    <nav class="foot-links" aria-label="Footer"><a href="https://app.getjoblock.com/login">Log in</a><a href="@@TERMS_URL@@">Terms</a><a href="@@PRIVACY_URL@@">Privacy</a><a href="/house-cleaning">For house cleaners</a></nav>
+    <p class="foot-small">© 2026 Keystone Apps LLC. JobLock is a product of Keystone Apps.</p>
+  </div>
+</footer>
+<script>
+/*@@CALC@@*/
+var DATA = /*@@DATA@@*/;
+var START = '@@SLUG@@';
+/*@@PAGE_JS@@*/
+</script>
+</body>
+</html>
