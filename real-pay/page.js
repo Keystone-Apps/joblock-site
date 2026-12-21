@@ -2,7 +2,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var IDS = ['charge', 'hours', 'driveMin', 'miles', 'supplies', 'helper', 'fees', 'monthly', 'perMonth', 'adminMin'];
   var slug = START, target = 0, graded = false, last = null, grade = '', sent = {};
-  var fromShare = /[?&]src=share\b/.test(location.search) || /\/real-pay\/[a-z-]+\/[a-f]\/?$/.test(location.pathname);
+  // Where they came from: ?src=fb, dm, coach, video or share. A grade link is always a share.
+  var channel = /\/real-pay\/[a-z-]+\/[a-f]\/?$/.test(location.pathname) ? 'share' : ((/[?&]src=(share|fb|dm|coach|video)(&|$)/.exec(location.search) || [])[1] || 'other');
   var CPM = DATA.mileage.centsPerMile;
 
   function T() { return DATA.trades[slug]; }
@@ -28,7 +29,7 @@
   function count(what) {
     if (!/(^|\.)getjoblock\.com$/.test(location.hostname) || sent[what + slug]) return;
     sent[what + slug] = 1;
-    try { navigator.sendBeacon('/.netlify/functions/real-pay-count', JSON.stringify({ e: what, t: slug, g: grade || '-', s: fromShare ? 1 : 0 })); } catch (e) {}
+    try { navigator.sendBeacon('/.netlify/functions/real-pay-count', JSON.stringify({ e: what, t: slug, g: grade || '-', c: channel })); } catch (e) {}
   }
 
   // First thing wrong, as [field, message], or null.

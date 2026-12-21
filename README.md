@@ -54,3 +54,14 @@ A free tool: type in one job, see real pay per hour, a grade and what to charge 
 - Preview pictures: `python3 tools/real-pay/make-og.py` after adding a trade.
 
 Counting: `netlify/functions/real-pay-count.mjs` keeps anonymous totals in Netlify Blobs. Set `STATS_KEY` in Netlify, then open `/.netlify/functions/real-pay-count?key=…`. Watch `fromSharePct`.
+
+Use a different link for each channel, so the totals show which one works:
+
+| Channel | Link |
+|---|---|
+| Facebook groups | `https://getjoblock.com/real-pay/house-cleaning/?src=fb` |
+| DMs | `https://getjoblock.com/real-pay/house-cleaning/?src=dm` |
+| Coaches | `https://getjoblock.com/real-pay/house-cleaning/?src=coach` |
+| Videos | `https://getjoblock.com/real-pay/house-cleaning/?src=video` |
+
+The grader's own share buttons use `share`. Anything else counts as `other`.
