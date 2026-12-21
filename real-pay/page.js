@@ -123,7 +123,12 @@
       $('j-head').textContent = 'Now get paid for every visit.';
       $('j-body').textContent = 'Send the invoice from the truck, and your customer pays by card from the text. Weekly visits repeat on their own in JobLock, so you set them up once.';
     }
-    $('nochase').hidden = slug !== 'house-cleaning';
+    // Cleaners get a hand with setup. Without a text number (see README), they
+    // get the trial button like every other trade.
+    var help = slug === 'house-cleaning' && Boolean($('setup'));
+    if ($('setup')) $('setup').hidden = !help;
+    $('trial').className = help ? 'text-link' : 'btn';
+    $('trial').textContent = help ? 'Or start the free trial yourself' : 'Start free trial';
     $('trial').href = 'https://app.getjoblock.com/signup?utm_source=real-pay-' + slug;
   }
 
@@ -209,6 +214,7 @@
     share('I graded the price on my last ' + T().unit + ', counting the drive. It got ' + (grade === 'a' || grade === 'f' ? 'an ' : 'a ') + grade.toUpperCase() + '. What does yours get?', 'https://getjoblock.com/real-pay/' + slug + '/' + grade + '/');
   });
   $('trial').addEventListener('click', function () { count('trial'); });
+  if ($('text')) $('text').addEventListener('click', function () { count('text'); });
 
   try {
     var s = JSON.parse(localStorage.getItem('jl_real_pay') || '{}');

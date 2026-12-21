@@ -1,4 +1,4 @@
-// Counts what happens on /real-pay: opened, graded, shared, trial.
+// Counts what happens on /real-pay: opened, graded, shared, text (tapped the text button), trial.
 // Stores only the event, trade, grade and channel (which link they came
 // from). No prices, no IP address, no cookie.
 //
@@ -7,7 +7,7 @@
 import { getStore } from '@netlify/blobs';
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 
-const EVENTS = ['opened', 'graded', 'shared', 'trial'];
+const EVENTS = ['opened', 'graded', 'shared', 'text', 'trial'];
 const TRADES = ['house-cleaning', 'hvac', 'plumbing', 'electrical', 'handyman', 'painting', 'landscaping', 'carpentry'];
 const GRADES = ['a', 'b', 'c', 'd', 'f', '-'];
 const CHANNELS = ['share', 'fb', 'dm', 'coach', 'video', 'other'];

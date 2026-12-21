@@ -8,9 +8,9 @@ const get = (k) => new Request('https://getjoblock.com/x' + (k ? '?key=' + k : '
 
 test('counts valid events and reports each channel', async () => {
   const s = store();
-  for (const o of [{}, { c: 'share' }, { g: 'f' }, { t: 'house-cleaning' }, { e: 'shared' }]) assert.equal((await handle(post(ev(o)), s, 'k')).status, 204);
+  for (const o of [{}, { c: 'share' }, { g: 'f' }, { t: 'house-cleaning' }, { e: 'shared' }, { t: 'house-cleaning', e: 'text' }]) assert.equal((await handle(post(ev(o)), s, 'k')).status, 204);
   const r = await (await handle(get('k'), s, 'k')).json();
-  assert.deepEqual(r, { totals: { graded: 4, shared: 1 }, fromSharePct: 25, byChannel: { fb: { graded: 3, shared: 1 }, share: { graded: 1 } }, gradesByTrade: { hvac: { c: 2, f: 1 }, 'house-cleaning': { c: 1 } } });
+  assert.deepEqual(r, { totals: { graded: 4, shared: 1, text: 1 }, fromSharePct: 25, byChannel: { fb: { graded: 3, shared: 1, text: 1 }, share: { graded: 1 } }, gradesByTrade: { hvac: { c: 2, f: 1 }, 'house-cleaning': { c: 1 } } });
 });
 test('refuses anything else and stores nothing', async () => {
   const s = store();

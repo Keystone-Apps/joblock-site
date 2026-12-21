@@ -59,6 +59,7 @@
 .rp-share .btn{background:var(--ink)}.rp-share .rp-btn2{border-color:var(--ink);color:var(--ink);background:none}.rp-sb{display:grid;gap:10px}
 #s-done:empty{display:none}
 .rp-jl{display:flex;flex-direction:column;gap:14px;padding-top:44px;padding-bottom:44px;max-width:44rem}
+.rp-setup{display:flex;flex-direction:column;gap:10px}
 .rp-facts{display:flex;flex-direction:column;gap:16px;padding-top:44px;padding-bottom:56px;max-width:44rem;border-top:1px solid var(--line)}
 .rp-facts h2:not(:first-child){margin-top:20px}
 .rp-bars{display:grid;gap:10px}
